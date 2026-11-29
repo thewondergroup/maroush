@@ -221,7 +221,7 @@ FOOT = f'''<footer class="rfoot">
 
 # Photo for each inner-page header. Landscape photographs stay sharp across a wide screen;
 # pages not listed keep their own picture with a slight soft focus.
-BG = {'crockers-folly': 'mixed-grill.webp', 'beauchamp-place': 'mezze-table.webp', 'earls-court': 'pastries.webp',
+BG = {'crockers-folly': 'crockers-hero.webp', 'beauchamp-place': 'mezze-table.webp', 'earls-court': 'pastries.webp',
       'edgware-road': 'charcoal.webp', 'kings-road': 'grill-flames.webp', 'high-street-kensington': 'lunch-outdoor.webp',
       'menu': 'mezze-table.webp', 'restaurants': 'frontage.webp', 'contact': 'lunch-outdoor.webp',
       'about': 'frontage.webp', 'catering': 'mezze-table.webp', 'lunch': 'fattoush.webp'}

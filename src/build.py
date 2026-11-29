@@ -1317,7 +1317,7 @@ def private_page():
     <div class="wrap gallery">
       {ph('stained-glass', 'The stained-glass windows at Crockers Folly', 'ph g1')}
       {ph('party', 'A party night at Maroush', 'ph g2', video=True)}
-      {ph('terrace', 'The terrace at Crockers Folly', 'ph g3')}
+      {ph('lunch-outdoor', 'Mezze and grills on the terrace at Crockers Folly', 'ph g3')}
       {ph('bar-1898', 'Fizz at the 1898 Bar', 'ph g4')}
       {ph('mezze-table', 'A table of mezze', 'ph g5')}
     </div>
