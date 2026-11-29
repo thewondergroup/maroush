@@ -137,7 +137,7 @@ def nye_menu_card():
     return f'''<div class="xcard">
         <div class="xcard-h"><span class="label">New Year’s Eve · dine &amp; dance</span><b>£120<small>to £140 per person</small></b></div>
         <div class="xcols">{''.join(cols)}</div>
-        <p class="xfine">Prices include VAT and depend on the room. A discretionary 12.5% service charge is added to your bill. Allergens are listed under each dish; please tell your server about any allergy.</p>
+        <p class="xfine">Prices include VAT and depend on the room. A discretionary 12.5% service charge is added to your bill. A vegetarian main course is available; please ask your waiter. Allergens are listed under each dish; please tell your server about any allergy.</p>
       </div>'''
 
 def nye_band():
@@ -145,7 +145,7 @@ def nye_band():
     <div class="wrap">
       <div class="head">
         <div><div class="label">31 December · Crockers Folly</div><h2>New Year’s Eve,<br><span class="it">dine &amp; dance</span></h2></div>
-        <p>See in 2027 with a Lebanese feast, a live singer and two ballet dancers. £120 a head in the bar, £140 in the Lords Room and the Marble Room.</p>
+        <p>See in 2027 with a Lebanese feast, a live singer and two ballet dancers, from 8pm until 3am. £120 a head in the bar, £140 in the Lords Room and the Marble Room.</p>
       </div>
       <div class="xbook">
         <div><span class="label">To book</span><b class="sel">{V['crockers-folly']['phone']}</b><span class="sel">crockersfolly@maroush.com</span></div>
@@ -1356,7 +1356,7 @@ def nye_page():
       <div class="hero-copy">
         <div class="label">New Year’s Eve · Crockers Folly</div>
         <h1 class="long"><span class="ln"><span class="it">Dine &amp;</span></span><span class="ln"><span>Dance</span></span></h1>
-        <p class="hero-sub">See in the New Year at Crockers Folly with a Lebanese feast, a live singer and two ballet dancers. From £120 a head.</p>
+        <p class="hero-sub">See in the New Year at Crockers Folly with a Lebanese feast, a live singer and two ballet dancers. From 8pm until 3am, from £120 a head.</p>
         <div class="hero-btns"><button class="btn btn-cream" type="button" data-book>Book New Year’s Eve <span class="ar">→</span></button><a class="btn btn-ghost" href="#nye-menu">See the menu</a></div>
       </div>
       <div class="hero-art">
@@ -1368,7 +1368,7 @@ def nye_page():
 
   <section class="section" id="rooms">
     <div class="wrap">
-      <div class="head"><div><div class="label">Choose your room</div><h2>Three rooms,<br><span class="it">one party</span></h2></div><p>The same menu and entertainment all night. The price depends on where you sit.</p></div>
+      <div class="head"><div><div class="label">Choose your room</div><h2>Three rooms,<br><span class="it">one party</span></h2></div><p>The same menu and entertainment all night, from 8pm until 3am. The price depends on where you sit.</p></div>
       <div class="others nye-rooms">{rooms}</div>
     </div>
   </section>
@@ -1377,6 +1377,17 @@ def nye_page():
     <div class="wrap">
       <div class="head"><div><div class="label">The menu</div><h2>A feast to<br><span class="it">toast the year</span></h2></div><p>Sharing mezze for the table, lamb shank or sea bass, then Lebanese sweets and fresh fruit.</p></div>
       {nye_menu_card()}
+    </div>
+  </section>
+
+  <section class="section hiw" id="good-to-know" style="padding-top:0">
+    <div class="wrap">
+      <div class="head"><div><div class="label">Good to know</div><h2>On the<br><span class="it">night</span></h2></div></div>
+      <ul class="steps facts">
+        <li><span class="label">Timings</span><b>8pm until 3am</b><p>Arrive from 8pm for dinner, with the singer and dancers through the evening and the party running until 3am.</p></li>
+        <li><span class="label">Booking</span><b>Deposit to book</b><p>A deposit secures your table. If your plans change, please give us at least two days’ notice to cancel.</p></li>
+        <li><span class="label">The menu</span><b>One menu on the night</b><p>The New Year’s Eve menu is the only menu served at Crockers Folly on 31 December. For a vegetarian main course, please ask your waiter.</p></li>
+      </ul>
     </div>
   </section>
 
@@ -1390,7 +1401,7 @@ def nye_page():
     </div>
   </section>
 </main>"""
-PAGES['new-years-eve'] = ('Maroush New Year’s Eve at Crockers Folly', "New Year’s Eve at Crockers Folly by Maroush: dine and dance with a Lebanese feast, a live singer and two ballet dancers. £120 per person in the bar, £140 in the Lords Room and the Marble Room.", nye_page())
+PAGES['new-years-eve'] = ('Maroush New Year’s Eve at Crockers Folly', "New Year’s Eve at Crockers Folly by Maroush: dine and dance with a Lebanese feast, a live singer and two ballet dancers, from 8pm until 3am. £120 per person in the bar, £140 in the Lords Room and the Marble Room.", nye_page())
 
 def lunch_page():
     cards = ''.join(f'<a class="other" href="{k}.html"><b>{V[k]["short"]}</b><small>{V[k]["area"]} · {V[k]["phone"]}</small><span class="tag {"book" if V[k]["kind"]=="sit" else ""}">{"Bookable" if V[k]["kind"]=="sit" else "Walk-in"}</span></a>' for k in V)
