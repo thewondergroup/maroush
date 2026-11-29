@@ -38,36 +38,36 @@
 .ub-note{display:flex;align-items:center;padding-inline:22px;font:400 12.5px/1 var(--body);letter-spacing:.14em;text-transform:uppercase;color:rgba(255,255,255,.72)}
 .ub-note b{color:var(--gold);font-weight:600;margin-right:8px}
 
-/* ---------- header: centred logo and menu over the photo ---------- */
-.rf .top{position:absolute;top:44px;left:0;right:0;z-index:60;background:transparent;border:0;box-shadow:none}
-.rf .top::before{content:"";position:absolute;inset:0 0 -60px;background:linear-gradient(rgba(0,0,0,.62),rgba(0,0,0,0));pointer-events:none}
-.rf .top .wrap{position:relative;display:grid;grid-template-columns:1fr;justify-items:center;justify-content:center;gap:20px;padding-block:22px 6px}
-.rf .top .logo img{height:92px;filter:brightness(0) invert(1);transition:height .3s}
-.rf .top .nav{justify-content:center;gap:clamp(18px,2.2vw,38px)}
-.rf .top .nav>a,.rf .top .has-mega>a{font:400 14px/1 var(--display)!important;letter-spacing:.16em!important;text-transform:uppercase;color:#fff;padding-block:10px;white-space:nowrap}
-.rf .top .nav>a::after,.rf .top .has-mega>a::after{background:var(--gold)}
-.rf .top .nav>a:hover,.rf .top .has-mega>a:hover,.rf .top .nav a[aria-current]{color:var(--gold)}
-.rf .top .top-r{display:none}
-/* compact bar once you scroll */
-.rf .top.scrolled{position:fixed;top:0;background:#fff;box-shadow:0 8px 34px rgba(37,37,47,.12);animation:rfDrop .4s cubic-bezier(.2,.7,.2,1)}
-.rf .top.scrolled::before{display:none}
-.rf .top.scrolled .wrap{display:flex;align-items:center;justify-content:space-between;gap:24px;padding-block:10px}
-.rf .top.scrolled .logo img{height:46px;filter:none}
-.rf .top.scrolled .nav>a,.rf .top.scrolled .has-mega>a{color:var(--slate);font-size:12.5px!important;letter-spacing:.12em!important}
-.rf .top.scrolled .nav>a:hover,.rf .top.scrolled .has-mega>a:hover{color:var(--red)}
-.rf .top.scrolled .nav{gap:clamp(14px,1.6vw,26px)}
+/* ---------- header: white bar, logo in the centre with the menu either side ---------- */
+.rf .top{position:sticky;top:0;z-index:60;background:#fff;border:0;border-bottom:1px solid var(--line);box-shadow:none;transition:box-shadow .3s}
+.rf .top .wrap{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:clamp(26px,3.6vw,60px);padding-block:14px;transition:padding .3s}
+.rf .top .logo{grid-column:2;display:block}
+.rf .top .logo img{display:block;height:76px;filter:none;transition:height .3s}
+.rf .top .nav{gap:clamp(18px,2.2vw,36px);flex-wrap:nowrap}
+.rf .top .nav-l{grid-column:1;grid-row:1;justify-self:end}
+.rf .top .nav-r{grid-column:3;grid-row:1;justify-self:start}
+.rf .top .nav>a,.rf .top .has-mega>a{position:relative;font:600 13px/1 var(--display)!important;letter-spacing:.17em!important;text-transform:uppercase;color:var(--slate);padding-block:12px;white-space:nowrap;transition:color .2s}
+.rf .top .nav>a::after,.rf .top .has-mega>a::after{background:var(--red)}
+.rf .top .nav>a:hover,.rf .top .has-mega>a:hover{color:var(--red)}
+.rf .top .nav a[aria-current]{color:var(--red)}
+.rf .top .chev{border-color:currentColor}
+.rf .top .top-r{grid-column:3;grid-row:1;justify-self:end;display:none;gap:10px}
+/* once you scroll: slimmer bar, and the Book button moves into it */
+.rf .top.scrolled{box-shadow:0 10px 34px rgba(37,37,47,.12)}
+.rf .top.scrolled .wrap{padding-block:8px}
+.rf .top.scrolled .logo img{height:52px}
 .rf .top.scrolled .top-r{display:flex}
-.rf .top.scrolled .top-r .btn{padding:13px 18px;font-size:12px;letter-spacing:.12em}
-.rf .top.scrolled .top-r .btn-ghost{color:var(--slate);border-color:var(--slate)}
-@keyframes rfDrop{from{transform:translateY(-100%)}to{transform:none}}
+.rf .top .top-r .btn-ghost{display:none}
+.rf .top .top-r .btn{padding:13px 18px;font-size:12px;letter-spacing:.14em;white-space:nowrap}
+@media (max-width:1400px){.rf .top .nav{gap:clamp(14px,1.7vw,24px)}.rf .top .nav>a,.rf .top .has-mega>a{font-size:12px!important;letter-spacing:.13em!important}}
 @media (max-width:1240px){
-  .rf .top .wrap{display:flex;align-items:center;justify-content:space-between;padding-block:16px}
-  .rf .top .logo img{height:62px}
-  .rf .top .top-r{display:flex}
-  .rf .top .top-r .btn{display:none}
-  .rf .top .menu-btn{color:#fff;border-color:rgba(255,255,255,.75)}
-  .rf .top.scrolled .menu-btn{color:var(--slate);border-color:var(--slate)}
+  .rf .top .wrap{display:flex;align-items:center;justify-content:space-between;padding-block:12px}
+  .rf .top .logo img{height:58px}
+  .rf .top.scrolled .logo img{height:48px}
+  .rf .top .top-r,.rf .top.scrolled .top-r{display:flex}
+  .rf .top .top-r .btn-red{display:none}
   .rf .top.scrolled .top-r .btn-red{display:inline-flex}
+  .rf .top .menu-btn{color:var(--slate);border-color:var(--slate)}
 }
 @media (max-width:640px){
   .ub-note,.ub-soc{display:none}
@@ -76,7 +76,7 @@
 }
 
 /* ---------- homepage hero ---------- */
-.rhero{position:relative;display:grid;place-items:center;min-height:min(92vh,880px);padding:270px max(20px,env(safe-area-inset-right,0px)) 90px max(20px,env(safe-area-inset-left,0px));background:#111;color:#fff;text-align:center;overflow:hidden}
+.rhero{position:relative;display:grid;place-items:center;min-height:min(80vh,780px);padding:clamp(84px,11vh,120px) max(20px,env(safe-area-inset-right,0px)) 96px max(20px,env(safe-area-inset-left,0px));background:#111;color:#fff;text-align:center;overflow:hidden}
 .rhero .slide{position:absolute;inset:0;background-size:cover;background-position:center;opacity:0;animation:rfSlide 24s infinite}
 .rhero .slide:nth-child(1){opacity:1}
 .rhero .slide:nth-child(2){animation-delay:8s}
@@ -99,7 +99,7 @@
 .rhero .btn-red{margin-top:6px;padding:18px 34px}
 .rcue{position:absolute;left:50%;bottom:22px;z-index:2;width:1px;height:50px;background:linear-gradient(var(--gold),transparent);animation:cue 2.4s ease-in-out infinite;transform-origin:top}
 @media (max-width:820px){
-  .rhero{padding-top:210px;min-height:0}
+  .rhero{padding-top:64px;min-height:0}
   .bkbar{grid-template-columns:1fr 1fr}
   .bkbar label{border-bottom:1px solid rgba(255,255,255,.3)}
   .bkbar label:nth-child(2n){border-right:0}
@@ -235,7 +235,7 @@
 
 /* ---------- inner pages: photo header with centred title, like the live site ---------- */
 .rf .hero.rest,.rf .hero.solo{background:#111}
-.rf .hero.rest .wrap,.rf .hero.solo .wrap{display:block;text-align:center;padding-block:clamp(250px,34vh,300px) clamp(64px,9vh,96px)}
+.rf .hero.rest .wrap,.rf .hero.solo .wrap{display:block;text-align:center;padding-block:clamp(96px,14vh,140px) clamp(72px,10vh,110px)}
 .rf .hero .hero-art{display:none}
 .rf .hero .hero-copy{max-width:920px;margin-inline:auto}
 .rf .hero.rest h1,.rf .hero.solo h1,.rf .hero.rest h1.long{font-size:clamp(30px,4.2vw,58px)!important;letter-spacing:.12em!important;line-height:1.2}
@@ -247,7 +247,7 @@
 .rf .hero-bg img{filter:none}
 .rf .hero-bg.soft img{filter:blur(2px)}
 .rf .hero-bg::after{background:linear-gradient(180deg,rgba(12,10,9,.66) 0,rgba(12,10,9,.46) 45%,rgba(12,10,9,.7) 100%)}
-@media (max-width:1240px){.rf .hero.rest .wrap,.rf .hero.solo .wrap{padding-top:200px}}
+@media (max-width:820px){.rf .hero.rest .wrap,.rf .hero.solo .wrap{padding-top:72px}}
 
 /* inner-page furniture picks up the same card and colour language */
 .rf .head h2::after,.rf .lords-copy h2::after{display:none}

@@ -242,6 +242,21 @@ def inner_hero(s, slug):
         bg, kind = f'<img src="{art.group(1) if art else "../assets/mezze-table.webp"}" alt="" aria-hidden="true">', 'soft'
     return s[:m.end()] + f'\n    <div class="hero-bg {kind}">{bg}</div>' + s[m.end():]
 
+def split_header(s):
+    """Logo in the centre with the menu either side: Restaurants, Menu, Christmas, New Year's Eve | logo | the rest."""
+    a = s.index('<header class="top"'); b = s.index('</header>', a)
+    h = s[a:b]
+    logo = re.search(r'\s*<a class="logo".*?</a>', h, re.S).group(0)
+    n0 = h.index('<nav class="nav"'); n1 = h.index('</nav>', n0) + len('</nav>')
+    inner = h[h.index('>', n0) + 1:n1 - len('</nav>')]
+    cut = inner.rfind('<a href="private-dining.html"')
+    left, right = inner[:cut].rstrip(), inner[cut:].rstrip()
+    new = (f'<nav class="nav nav-l" aria-label="Main">{left}\n    </nav>{logo}\n'
+           f'    <nav class="nav nav-r" aria-label="More">\n      {right}\n    </nav>')
+    h = h.replace(logo, '', 1)
+    n0 = h.index('<nav class="nav"'); n1 = h.index('</nav>', n0) + len('</nav>')
+    return s[:a] + h[:n0] + new + h[n1:] + s[b:]
+
 FONTS = '<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Gloock&family=Nunito+Sans:ital,opsz,wght@0,6..12,400;0,6..12,600;0,6..12,700;1,6..12,400&display=swap">'
 
 for f in glob.glob(os.path.join(ROOT, '*.html')):
@@ -252,6 +267,7 @@ for f in glob.glob(os.path.join(ROOT, '*.html')):
                   '<link rel="stylesheet" href="../assets/site.css">\n<link rel="stylesheet" href="../assets/classic.css">\n' + FONTS + '\n<link rel="stylesheet" href="../assets/refined.css">')
     s = re.sub(r'<a class="announce".*?</a>\s*', '', s, count=1, flags=re.S)
     s = re.sub(r'(<a class="mfeat"[^>]*>\s*<div class="ph">)<video[^>]*></video>', r'\1<img src="../assets/room-crockers.webp" alt="The Lords Dining Room at Crockers Folly">', s)
+    s = split_header(s)
     s = s.replace('<header class="top"', UBAR + '<header class="top"', 1)
     s = re.sub(r'<footer>.*?</footer>', lambda m: NEWS + FOOT, s, count=1, flags=re.S)
     if name == 'index.html':
