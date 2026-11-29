@@ -14,14 +14,9 @@ IG = '<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="3.5" width="1
 FB = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 8.5V7c0-.8.5-1 1-1h2V3h-2.5C11.9 3 10.5 4.7 10.5 7v1.5h-2v3h2V21H14v-9.5h2.6l.4-3H14z"/></svg>'
 
 UBAR = f'''<div class="ubar">
-  <div>
-    <div class="ub-soc"><a href="https://www.instagram.com/maroush/" target="_blank" rel="noopener" aria-label="Maroush on Instagram">{IG}</a><a href="https://www.facebook.com/maroushgroup" target="_blank" rel="noopener" aria-label="Maroush on Facebook">{FB}</a></div>
-    <a class="ub-red" href="{UBER}" target="_blank" rel="noopener">Delivery &amp; collection</a>
-  </div>
-  <div>
-    <span class="ub-note"><b>Since 1981</b>Six restaurants across London</span>
-    <button class="ub-red" type="button" data-book>Book a table</button>
-  </div>
+  <div class="ub-soc"><a href="https://www.instagram.com/maroush/" target="_blank" rel="noopener" aria-label="Maroush on Instagram">{IG}</a><a href="https://www.facebook.com/maroushgroup" target="_blank" rel="noopener" aria-label="Maroush on Facebook">{FB}</a></div>
+  <div class="ub-note"><b>Lebanese cuisine since 1981</b><i aria-hidden="true"></i><span>Six restaurants across London</span></div>
+  <div class="ub-act"><a class="ub-link" href="{UBER}" target="_blank" rel="noopener">Delivery &amp; collection</a><button class="ub-red" type="button" data-book>Book a table</button></div>
 </div>
 '''
 
@@ -255,7 +250,12 @@ def split_header(s):
            f'    <nav class="nav nav-r" aria-label="More">\n      {right}\n    </nav>')
     h = h.replace(logo, '', 1)
     n0 = h.index('<nav class="nav"'); n1 = h.index('</nav>', n0) + len('</nav>')
-    return s[:a] + h[:n0] + new + h[n1:] + s[b:]
+    h = h[:n0] + new + h[n1:]
+    # the Menu button sits on the left on phones; the bar's own button just says Book
+    mb = re.search(r'\s*<button class="menu-btn".*?</button>', h, re.S).group(0)
+    h = h.replace(mb, '', 1).replace('<nav class="nav nav-l"', mb.strip() + '\n    <nav class="nav nav-l"', 1)
+    h = h.replace('data-book>Book a table</button>', 'data-book>Book</button>', 1)
+    return s[:a] + h + s[b:]
 
 FONTS = '<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Gloock&family=Nunito+Sans:ital,opsz,wght@0,6..12,400;0,6..12,600;0,6..12,700;1,6..12,400&display=swap">'
 
