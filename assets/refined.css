@@ -1,9 +1,10 @@
 /* Maroush "refined" theme: the look of the live maroush.com site, tidied and sharpened.
    Loads after site.css and classic.css. Dark utility bar with red blocks, centred logo over a
    photo header, bold display-serif capitals, white cards that overlap photographs. */
+@font-face{font-family:"Higuen Serif";src:url(higuen-serif.woff2) format("woff2"),url(higuen-serif.woff) format("woff");font-weight:400;font-style:normal;font-display:swap}
 :root{
-  --display:"Gloock","DM Serif Display",Georgia,serif;
-  --serif:"Gloock","DM Serif Display",Georgia,serif;
+  --display:"Higuen Serif","Gloock","DM Serif Display",Georgia,serif;
+  --serif:"Higuen Serif","Gloock","DM Serif Display",Georgia,serif;
   --body:"Avenir Next","Avenir","Nunito Sans","Helvetica Neue",Helvetica,Arial,sans-serif;
   --slate:#25252f;
   --ink:#25252f;
@@ -277,3 +278,10 @@ body.rf{overflow-x:clip}
 
 .bkbar label.need{background:rgba(221,48,5,.55);outline:2px solid #fff;outline-offset:-2px}
 .rsplit.bw>figure img{object-position:30% 6%}
+
+/* Higuen has one weight. The live site thickens it for headings and small capitals; this does the same. */
+.rf h2,.rf h3,.rf .rsec h2,.rf .section h2,.rf .rnews h2{font-weight:600!important}
+.rf .btn,.rf .top .nav>a,.rf .top .has-mega>a,.rlinks a,.rloc span,.rnow b,.rnow em,.rfoot h4,.bkbar button,.rf .rnews form.form button,.rf .mv b,.rf .mnav a,.rf .mnav a.sub,.rf .mall{font-weight:600!important}
+.rf .section h2,.rf .rsec h2{letter-spacing:.06em}
+.rquote{font-weight:400;letter-spacing:.02em}
+.rquote::before{font-family:Georgia,"Times New Roman",serif;font-weight:400}
