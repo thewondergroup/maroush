@@ -154,6 +154,12 @@ def nye_band():
     </div>
   </section>"""
 
+# OpenTable restaurant IDs (the same ones the live maroush.com booking widget uses)
+OT_RID = {'crockers-folly': 105027, 'beauchamp-place': 245472, 'earls-court': 192396}
+def ot_link(k):
+    r = OT_RID[k]
+    return f'https://www.opentable.co.uk/restref/client/?rid={r}&amp;restref={r}&amp;lang=en-GB&amp;ot_source=Restaurant%20website'
+
 # ---------------------------------------------------------------- shared chrome
 def head(title, desc):
     return f'''<title>{title}</title>
@@ -278,7 +284,7 @@ def footer():
   <aside class="drawer" role="dialog" aria-modal="true" aria-labelledby="bkT">
     <div class="dh"><h3 id="bkT">Book a table</h3><button class="x" type="button" data-close aria-label="Close">×</button></div>
     <span class="label">Choose a restaurant</span>
-    {''.join(f'<a class="di" href="{k}.html#visit"><div><b>{V[k]["short"]}</b><small>{V[k]["area"]} · {V[k]["phone"]}</small></div><span class="ar">→</span></a>' for k in SIT)}
+    {''.join(f'<a class="di" href="{ot_link(k)}" target="_blank" rel="noopener"><div><b>{V[k]["short"]}</b><small>{V[k]["area"]} · {V[k]["phone"]} · Book on OpenTable</small></div><span class="ar">↗</span></a>' for k in SIT)}
     <span class="label">No booking needed</span>
     <div class="di"><div><b>Edgware Road · Kings Road · High St Ken</b><small>Shawarma &amp; juice bars, walk in any time</small></div></div>
     <span class="label">Large group or celebration?</span>
@@ -898,7 +904,7 @@ PAGES['about'] = ('Maroush Our Story', "The story of Maroush: Marouf and Houda A
     <div class="wrap split">
       <div class="split-art rv">
         {ph('shawarma-carving', 'Carving shawarma from the spit', 'ph big peak')}
-        {ph('chef', 'A Maroush chef', 'ph small')}
+        {ph('founder', 'Marouf Abouzaki, founder of Maroush, at work in the kitchen', 'ph small')}
       </div>
       <div class="split-copy">
         <div class="label">How it started</div>

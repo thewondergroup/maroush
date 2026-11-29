@@ -47,10 +47,10 @@ HOME = f'''<main>
       <h1>The original Lebanese dining experience in London</h1>
       <div class="rrule" aria-hidden="true"></div>
       <form class="bkbar" id="bkbar" aria-label="Find a table">
-        <label>{I['pin']}<select id="bkWhere" aria-label="Restaurant"><option value="">Select a restaurant</option><option value="crockers-folly">Crockers Folly, St John’s Wood</option><option value="beauchamp-place">Beauchamp Place, Knightsbridge</option><option value="earls-court">Earls Court</option></select></label>
-        <label>{I['ppl']}<select aria-label="Guests"><option>2 people</option><option>1 person</option><option>3 people</option><option>4 people</option><option>5 people</option><option>6 people</option><option>7 people</option><option>8 people</option><option>9 or more</option></select></label>
+        <label>{I['pin']}<select id="bkWhere" aria-label="Restaurant"><option value="">Select a restaurant</option><option value="105027">Crockers Folly, St John’s Wood</option><option value="245472">Beauchamp Place, Knightsbridge</option><option value="192396">Earls Court</option></select></label>
+        <label>{I['ppl']}<select id="bkSize" aria-label="Guests"><option value="1">1 person</option><option value="2" selected>2 people</option><option value="3">3 people</option><option value="4">4 people</option><option value="5">5 people</option><option value="6">6 people</option><option value="7">7 people</option><option value="8">8 people</option><option value="9">9 people</option><option value="10">10 people</option></select></label>
         <label>{I['cal']}<input type="date" id="bkDate" aria-label="Date"></label>
-        <label>{I['clk']}<select aria-label="Time"><option>19:00</option><option>12:00</option><option>12:30</option><option>13:00</option><option>13:30</option><option>14:00</option><option>18:00</option><option>18:30</option><option>19:30</option><option>20:00</option><option>20:30</option><option>21:00</option><option>21:30</option><option>22:00</option></select></label>
+        <label>{I['clk']}<select id="bkTime" aria-label="Time"><option>19:00</option><option>12:00</option><option>12:30</option><option>13:00</option><option>13:30</option><option>14:00</option><option>18:00</option><option>18:30</option><option>19:30</option><option>20:00</option><option>20:30</option><option>21:00</option><option>21:30</option><option>22:00</option></select></label>
         <button type="submit">Find a table</button>
       </form>
       <a class="btn btn-red" href="{UBER}" target="_blank" rel="noopener">Collection &amp; delivery</a>
@@ -149,7 +149,7 @@ HOME = f'''<main>
   </section>
 
   <section class="rsplit bw rv">
-    <figure><img src="../assets/chef.webp" alt="A chef at work in the Maroush kitchen" loading="lazy"></figure>
+    <figure><img src="../assets/founder.webp" alt="Marouf Abouzaki, founder of Maroush, at work in the kitchen" loading="lazy"></figure>
     <div>
       <h2>A word from our founder</h2>
       <div class="rrule" aria-hidden="true"></div>
@@ -171,14 +171,23 @@ HOME = f'''<main>
     </div>
   </section>
 </main>
+<a id="bkGo" target="_blank" rel="noopener" hidden></a>
 <script>
+/* Find a table: sends the choice straight to OpenTable, the same booking system the live site uses */
 (function(){{
   var d=document.getElementById('bkDate'),f=document.getElementById('bkbar');
   if(d){{var t=new Date();d.value=t.getFullYear()+'-'+('0'+(t.getMonth()+1)).slice(-2)+'-'+('0'+t.getDate()).slice(-2);d.min=d.value}}
-  if(f)f.addEventListener('submit',function(e){{e.preventDefault();var w=document.getElementById('bkWhere').value;
-    if(w){{location.href=w+'.html#visit'}}else{{document.getElementById('booking').classList.add('open')}}}});
+  if(f)f.addEventListener('submit',function(e){{e.preventDefault();
+    var w=document.getElementById('bkWhere');
+    if(!w.value){{w.parentNode.classList.add('need');w.focus();return}}
+    var u='https://www.opentable.co.uk/restref/client/?rid='+w.value+'&restref='+w.value+'&partysize='+document.getElementById('bkSize').value+
+      '&datetime='+encodeURIComponent(d.value+'T'+document.getElementById('bkTime').value)+'&lang=en-GB&ot_source=Restaurant%20website';
+    var a=document.getElementById('bkGo');a.href=u;a.click();
+  }});
+  var w=document.getElementById('bkWhere');if(w)w.addEventListener('change',function(){{w.parentNode.classList.remove('need')}});
 }})();
 </script>
+
 '''
 
 NEWS = '''<section class="rnews">

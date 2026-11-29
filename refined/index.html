@@ -100,10 +100,10 @@
       <h1>The original Lebanese dining experience in London</h1>
       <div class="rrule" aria-hidden="true"></div>
       <form class="bkbar" id="bkbar" aria-label="Find a table">
-        <label><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s7-6.1 7-11.5a7 7 0 00-14 0C5 14.9 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg><select id="bkWhere" aria-label="Restaurant"><option value="">Select a restaurant</option><option value="crockers-folly">Crockers Folly, St John’s Wood</option><option value="beauchamp-place">Beauchamp Place, Knightsbridge</option><option value="earls-court">Earls Court</option></select></label>
-        <label><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="3.6"/><path d="M4.5 20c.6-3.8 3.6-6 7.5-6s6.9 2.2 7.5 6"/></svg><select aria-label="Guests"><option>2 people</option><option>1 person</option><option>3 people</option><option>4 people</option><option>5 people</option><option>6 people</option><option>7 people</option><option>8 people</option><option>9 or more</option></select></label>
+        <label><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s7-6.1 7-11.5a7 7 0 00-14 0C5 14.9 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg><select id="bkWhere" aria-label="Restaurant"><option value="">Select a restaurant</option><option value="105027">Crockers Folly, St John’s Wood</option><option value="245472">Beauchamp Place, Knightsbridge</option><option value="192396">Earls Court</option></select></label>
+        <label><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="3.6"/><path d="M4.5 20c.6-3.8 3.6-6 7.5-6s6.9 2.2 7.5 6"/></svg><select id="bkSize" aria-label="Guests"><option value="1">1 person</option><option value="2" selected>2 people</option><option value="3">3 people</option><option value="4">4 people</option><option value="5">5 people</option><option value="6">6 people</option><option value="7">7 people</option><option value="8">8 people</option><option value="9">9 people</option><option value="10">10 people</option></select></label>
         <label><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="5" width="17" height="15" rx="1"/><path d="M3.5 10h17M8 3v4M16 3v4"/></svg><input type="date" id="bkDate" aria-label="Date"></label>
-        <label><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/></svg><select aria-label="Time"><option>19:00</option><option>12:00</option><option>12:30</option><option>13:00</option><option>13:30</option><option>14:00</option><option>18:00</option><option>18:30</option><option>19:30</option><option>20:00</option><option>20:30</option><option>21:00</option><option>21:30</option><option>22:00</option></select></label>
+        <label><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/></svg><select id="bkTime" aria-label="Time"><option>19:00</option><option>12:00</option><option>12:30</option><option>13:00</option><option>13:30</option><option>14:00</option><option>18:00</option><option>18:30</option><option>19:30</option><option>20:00</option><option>20:30</option><option>21:00</option><option>21:30</option><option>22:00</option></select></label>
         <button type="submit">Find a table</button>
       </form>
       <a class="btn btn-red" href="https://www.ubereats.com/gb/brand-city/london-eng/maroush" target="_blank" rel="noopener">Collection &amp; delivery</a>
@@ -202,7 +202,7 @@
   </section>
 
   <section class="rsplit bw rv">
-    <figure><img src="../assets/chef.webp" alt="A chef at work in the Maroush kitchen" loading="lazy"></figure>
+    <figure><img src="../assets/founder.webp" alt="Marouf Abouzaki, founder of Maroush, at work in the kitchen" loading="lazy"></figure>
     <div>
       <h2>A word from our founder</h2>
       <div class="rrule" aria-hidden="true"></div>
@@ -224,14 +224,23 @@
     </div>
   </section>
 </main>
+<a id="bkGo" target="_blank" rel="noopener" hidden></a>
 <script>
+/* Find a table: sends the choice straight to OpenTable, the same booking system the live site uses */
 (function(){
   var d=document.getElementById('bkDate'),f=document.getElementById('bkbar');
   if(d){var t=new Date();d.value=t.getFullYear()+'-'+('0'+(t.getMonth()+1)).slice(-2)+'-'+('0'+t.getDate()).slice(-2);d.min=d.value}
-  if(f)f.addEventListener('submit',function(e){e.preventDefault();var w=document.getElementById('bkWhere').value;
-    if(w){location.href=w+'.html#visit'}else{document.getElementById('booking').classList.add('open')}});
+  if(f)f.addEventListener('submit',function(e){e.preventDefault();
+    var w=document.getElementById('bkWhere');
+    if(!w.value){w.parentNode.classList.add('need');w.focus();return}
+    var u='https://www.opentable.co.uk/restref/client/?rid='+w.value+'&restref='+w.value+'&partysize='+document.getElementById('bkSize').value+
+      '&datetime='+encodeURIComponent(d.value+'T'+document.getElementById('bkTime').value)+'&lang=en-GB&ot_source=Restaurant%20website';
+    var a=document.getElementById('bkGo');a.href=u;a.click();
+  });
+  var w=document.getElementById('bkWhere');if(w)w.addEventListener('change',function(){w.parentNode.classList.remove('need')});
 })();
 </script>
+
 
 
 <section class="rnews">
@@ -271,7 +280,7 @@
   <aside class="drawer" role="dialog" aria-modal="true" aria-labelledby="bkT">
     <div class="dh"><h3 id="bkT">Book a table</h3><button class="x" type="button" data-close aria-label="Close">×</button></div>
     <span class="label">Choose a restaurant</span>
-    <a class="di" href="crockers-folly.html#visit"><div><b>Crockers Folly</b><small>St John's Wood · 020 7289 9898</small></div><span class="ar">→</span></a><a class="di" href="beauchamp-place.html#visit"><div><b>Beauchamp Place</b><small>Knightsbridge · 020 7581 5434</small></div><span class="ar">→</span></a><a class="di" href="earls-court.html#visit"><div><b>Earls Court</b><small>Earls Court · 020 4553 6694</small></div><span class="ar">→</span></a>
+    <a class="di" href="https://www.opentable.co.uk/restref/client/?rid=105027&amp;restref=105027&amp;lang=en-GB&amp;ot_source=Restaurant%20website" target="_blank" rel="noopener"><div><b>Crockers Folly</b><small>St John's Wood · 020 7289 9898 · Book on OpenTable</small></div><span class="ar">↗</span></a><a class="di" href="https://www.opentable.co.uk/restref/client/?rid=245472&amp;restref=245472&amp;lang=en-GB&amp;ot_source=Restaurant%20website" target="_blank" rel="noopener"><div><b>Beauchamp Place</b><small>Knightsbridge · 020 7581 5434 · Book on OpenTable</small></div><span class="ar">↗</span></a><a class="di" href="https://www.opentable.co.uk/restref/client/?rid=192396&amp;restref=192396&amp;lang=en-GB&amp;ot_source=Restaurant%20website" target="_blank" rel="noopener"><div><b>Earls Court</b><small>Earls Court · 020 4553 6694 · Book on OpenTable</small></div><span class="ar">↗</span></a>
     <span class="label">No booking needed</span>
     <div class="di"><div><b>Edgware Road · Kings Road · High St Ken</b><small>Shawarma &amp; juice bars, walk in any time</small></div></div>
     <span class="label">Large group or celebration?</span>

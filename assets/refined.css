@@ -181,6 +181,7 @@
 .rsplit>figure{position:relative;margin:0;min-height:600px;overflow:hidden;background:#111}
 .rsplit>figure img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center 22%;display:block}
 .rsplit.bw>figure img{filter:grayscale(1) contrast(1.05)}
+.rsplit.bw>figure img{object-position:32% 18%}
 .rsplit>div{display:grid;align-content:center;justify-items:center;gap:24px;padding:clamp(48px,7vw,110px) clamp(24px,6vw,100px);text-align:center}
 .rsplit p{max-width:48ch;color:#444}
 .rsplit.flip>figure{order:2}
@@ -273,3 +274,6 @@ body.rf{overflow-x:clip}
   .rquote{font-size:22px}
 }
 @media (max-width:960px){.rstrip{grid-template-columns:repeat(3,1fr)}.rstrip figure:nth-child(3){grid-column:auto}.rstrip figure:nth-child(n+6){display:block}.rstrip figure:nth-child(7){display:none}.rstrip img{height:clamp(150px,34vw,260px)}}
+
+.bkbar label.need{background:rgba(221,48,5,.55);outline:2px solid #fff;outline-offset:-2px}
+.rsplit.bw>figure img{object-position:30% 6%}
