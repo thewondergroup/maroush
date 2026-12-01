@@ -126,7 +126,9 @@
         <h2>We read<br><span class="it">everything</span></h2>
         <p>Feedback, questions or a problem with your visit: tell us and the right person will get back to you.</p>
       </div>
-      <form class="form" id="contactForm" data-endpoint="" data-fallback="hello@maroush.com" novalidate>
+      <form class="form" id="contactForm" data-endpoint="" data-fallback="hello@maroush.com" data-fallback-catering="catering@maroush.com" novalidate>
+        <input type="hidden" name="form" value="contact">
+        <div class="hp" aria-hidden="true"><label>Leave this field empty <input type="text" name="website" tabindex="-1" autocomplete="off"></label></div>
         <div><label for="m-name">Your name <em>*</em></label><input id="m-name" name="m-name" type="text" required placeholder=""></div><div><label for="m-email">Email <em>*</em></label><input id="m-email" name="m-email" type="email" required placeholder=""></div><div><label for="m-phone">Phone</label><input id="m-phone" name="m-phone" type="tel" placeholder=""></div><div><label for="m-topic">What is it about?</label><select id="m-topic" name="m-topic"><option value="">Choose one</option><option>General feedback</option><option>A recent visit</option><option>Catering</option><option>Something else</option></select></div><div class="full"><label for="m-msg">Your message <em>*</em></label><textarea id="m-msg" name="m-msg" rows="5" required placeholder=""></textarea></div>
         <div class="full form-foot"><button class="btn btn-red" type="submit">Send message <span class="ar">→</span></button><p class="form-msg" role="status" aria-live="polite"></p></div>
       </form>

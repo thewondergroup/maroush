@@ -976,8 +976,15 @@ def field(id_, label, kind='text', req=False, opts=None, full=False, ph_=''):
         inp = f'<input id="{id_}" name="{id_}" type="{kind}"{r} placeholder="{ph_}">'
     return f'<div{cls}><label for="{id_}">{label}{star}</label>{inp}</div>'
 
-def form(id_, fields, button, fallback):
-    return f'''<form class="form" id="{id_}" data-endpoint="" data-fallback="{fallback}" novalidate>
+# Where the contact and private dining forms post to: the Google Apps Script web app in forms/google-apps-script.gs.
+# Paste its web app URL here once it is deployed. Routing to the right inbox happens inside that script.
+FORM_ENDPOINT = ''
+
+def form(id_, fields, button, fallback, name, catering=''):
+    alt = f' data-fallback-catering="{catering}"' if catering else ''
+    return f'''<form class="form" id="{id_}" data-endpoint="{FORM_ENDPOINT}" data-fallback="{fallback}"{alt} novalidate>
+        <input type="hidden" name="form" value="{name}">
+        <div class="hp" aria-hidden="true"><label>Leave this field empty <input type="text" name="website" tabindex="-1" autocomplete="off"></label></div>
         {''.join(fields)}
         <div class="full form-foot"><button class="btn btn-red" type="submit">{button} <span class="ar">→</span></button><p class="form-msg" role="status" aria-live="polite"></p></div>
       </form>'''
@@ -1098,7 +1105,7 @@ PAGES['contact'] = ('Maroush Contact', "Contact Maroush: general enquiries, book
         field('m-phone', 'Phone', 'tel'),
         field('m-topic', 'What is it about?', 'select', opts=['General feedback', 'A recent visit', 'Catering', 'Something else']),
         field('m-msg', 'Your message', 'textarea', req=True, full=True),
-      ], 'Send message', 'hello@maroush.com')}
+      ], 'Send message', 'hello@maroush.com', 'contact', catering='catering@maroush.com')}
     </div>
   </section>
 </main>''')
@@ -1338,7 +1345,7 @@ def private_page():
         field('p-where', 'Where', 'select', opts=['Crockers Folly, Lords Dining Room', 'Beauchamp Place, first floor', 'Not sure yet']),
         field('p-occasion', 'Occasion', 'select', opts=['Birthday', 'Anniversary', 'Engagement', 'Family gathering', 'Company dinner', 'Christmas party', 'Other'], full=True),
         field('p-msg', 'Anything else?', 'textarea', full=True, ph_='Timings, dietary needs, budget, special touches'),
-      ], 'Send enquiry', 'hello@maroush.com')}
+      ], 'Send enquiry', 'hello@maroush.com', 'private-dining')}
     </div>
   </section>
 </main>"""

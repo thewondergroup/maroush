@@ -33,11 +33,17 @@
       });
       if(bad){msg.className='form-msg err';msg.textContent='Please fill in the highlighted fields.';bad.focus();return}
       var ep=f.getAttribute('data-endpoint');
-      if(!ep){msg.className='form-msg err';msg.textContent='This form is not connected yet. Please email '+f.getAttribute('data-fallback')+'.';return}
+      /* Catering questions on the contact form go to the catering inbox, everything else to the main one */
+      var topic=f.querySelector('select[name$="-topic"]'),alt=f.getAttribute('data-fallback-catering');
+      var mail=(alt&&topic&&topic.value==='Catering')?alt:f.getAttribute('data-fallback');
+      if(!ep){msg.className='form-msg err';msg.textContent='This form is not connected yet. Please email '+mail+'.';return}
       var btn=f.querySelector('button[type=submit]');btn.disabled=true;
-      fetch(ep,{method:'POST',body:new FormData(f)}).then(function(r){
-        if(!r.ok)throw 0;msg.className='form-msg';msg.textContent='Thank you. We will be in touch soon.';f.reset();
-      }).catch(function(){msg.className='form-msg err';msg.textContent='Sorry, that did not send. Please email '+f.getAttribute('data-fallback')+'.'})
+      var fd=new FormData(f);fd.append('page',location.href);
+      fetch(ep,{method:'POST',body:fd}).then(function(r){
+        if(!r.ok)throw 0;return r.json().catch(function(){return {ok:true}});
+      }).then(function(d){
+        if(d&&d.ok===false)throw 0;msg.className='form-msg';msg.textContent='Thank you. We will be in touch soon.';f.reset();
+      }).catch(function(){msg.className='form-msg err';msg.textContent='Sorry, that did not send. Please email '+mail+'.'})
       .finally(function(){btn.disabled=false});
     });
   });
