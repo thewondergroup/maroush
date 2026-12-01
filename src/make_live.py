@@ -323,6 +323,115 @@ OWN_META = {
                            'Live music and dancing at Maroush in London. Next: New Year’s Eve at Crockers Folly, with a live singer and two ballet dancers from 8pm until 3am.'),
 }
 
+FESTIVE = """
+<!-- Festive pop-up, home page only. The Christmas card stops showing after 25 December, the New Year card after
+     31 December, and the pop-up stops altogether once both dates have passed. Closing it hides it for three days. -->
+<style>
+#festive{position:fixed;inset:0;z-index:120;display:grid;place-items:center;padding:max(16px,env(safe-area-inset-top,0px)) max(16px,env(safe-area-inset-right,0px)) max(16px,env(safe-area-inset-bottom,0px)) max(16px,env(safe-area-inset-left,0px));opacity:0;visibility:hidden;transition:opacity .35s,visibility .35s}
+#festive.on{opacity:1;visibility:visible}
+#festive .fs-scrim{position:absolute;inset:0;background:rgba(12,12,16,.74)}
+#festive .fs-box{position:relative;width:min(880px,100%);max-height:100%;overflow:auto;background:#17171d;color:#fff;border:1px solid rgba(207,166,112,.4);box-shadow:0 30px 90px rgba(0,0,0,.55);transform:translateY(16px);transition:transform .5s cubic-bezier(.2,.7,.2,1)}
+#festive.on .fs-box{transform:none}
+#festive .fs-head{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:14px 14px 14px 26px}
+#festive .fs-head .label{margin:0}
+#festive .fs-x{flex:none;width:42px;height:42px;display:grid;place-items:center;border:1px solid rgba(255,255,255,.28);background:none;color:#fff;font:400 24px/1 var(--body);cursor:pointer;transition:background .2s,border-color .2s}
+#festive .fs-x:hover,#festive .fs-x:focus-visible{background:var(--red);border-color:var(--red)}
+#festive .fs-grid{display:grid;grid-template-columns:1fr 1fr;gap:1px;background:rgba(207,166,112,.35);border-top:1px solid rgba(207,166,112,.35)}
+#festive .fs-grid.one{grid-template-columns:1fr}
+#festive .fs-card{position:relative;isolation:isolate;display:grid;align-content:end;justify-items:start;min-height:min(440px,62vh);padding:30px 28px;color:#fff;text-decoration:none;overflow:hidden}
+#festive .fs-card>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:-2;transition:transform 1.2s cubic-bezier(.2,.7,.2,1)}
+#festive .fs-card::before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(180deg,rgba(15,15,20,.18) 15%,rgba(15,15,20,.9) 74%)}
+#festive .fs-card:hover>img,#festive .fs-card:focus-visible>img{transform:scale(1.045)}
+#festive .fs-card .label{margin:0 0 10px}
+#festive .fs-card h3{margin:0 0 10px;font-family:var(--display);font-weight:400;font-size:clamp(26px,3.4vw,38px);line-height:1.08;letter-spacing:.05em;text-transform:uppercase;color:#fff;text-wrap:balance}
+#festive .fs-card p{margin:0 0 20px;max-width:34ch;font-size:15.5px;line-height:1.5;color:rgba(255,255,255,.9)}
+#festive .fs-card .btn{pointer-events:none}
+#festive .fs-card:hover .btn{background:#fff;border-color:#fff;color:var(--red)}
+#festive .fs-card:focus-visible{outline:2px solid var(--gold);outline-offset:-4px}
+@media (max-width:680px){
+  #festive .fs-grid{grid-template-columns:1fr}
+  #festive .fs-card{min-height:0;padding:74px 20px 20px}
+  #festive .fs-card::before{background:linear-gradient(180deg,rgba(15,15,20,.5) 0%,rgba(15,15,20,.9) 62%)}
+  #festive .label{font-size:12px;letter-spacing:.22em}
+  #festive .fs-card p{margin-bottom:14px;font-size:15px}
+  #festive .fs-head{padding:10px 10px 10px 20px}
+  .rf #festive .fs-card .btn{padding:13px 20px}
+}
+@media (prefers-reduced-motion:reduce){#festive,#festive .fs-box,#festive .fs-card>img{transition:none}}
+</style>
+<div id="festive" hidden>
+  <div class="fs-scrim" data-fs-close></div>
+  <div class="fs-box" role="dialog" aria-modal="true" aria-labelledby="fsT">
+    <div class="fs-head"><div class="label" id="fsT">The festive season at Maroush</div><button class="fs-x" type="button" data-fs-close aria-label="Close">×</button></div>
+    <div class="fs-grid">
+      <a class="fs-card" href="christmas/" data-fs="christmas" data-until="2026-12-25">
+        <img src="assets/lamb-shank.webp" alt="" loading="lazy" style="object-position:50% 82%">
+        <div class="label">25 December</div>
+        <h3>Christmas Day</h3>
+        <p>A Lebanese Christmas feast at Crockers Folly and Beauchamp Place. Set menu £55 per person.</p>
+        <span class="btn btn-red">Christmas Day <span class="ar">→</span></span>
+      </a>
+      <a class="fs-card" href="new-years/" data-fs="new_year" data-until="2026-12-31">
+        <img src="assets/room-crockers.webp" alt="" loading="lazy">
+        <div class="label">31 December · Crockers Folly</div>
+        <h3>New Year’s Eve</h3>
+        <p>Dine and dance with a live singer and two ballet dancers, 8pm until 3am. From £120 per person.</p>
+        <span class="btn btn-red">New Year’s Eve <span class="ar">→</span></span>
+      </a>
+    </div>
+  </div>
+</div>
+<script>
+(function(){
+  var el=document.getElementById('festive');if(!el)return;
+  var KEY='maroushFestive',DAYS=3,now=new Date();
+  var today=now.getFullYear()+'-'+('0'+(now.getMonth()+1)).slice(-2)+'-'+('0'+now.getDate()).slice(-2);
+  var cards=[].slice.call(el.querySelectorAll('.fs-card')),live=0;
+  cards.forEach(function(c){if(today>c.getAttribute('data-until')){c.parentNode.removeChild(c)}else live++});
+  if(!live)return;
+  if(live===1)el.querySelector('.fs-grid').className+=' one';
+  try{var t=+localStorage.getItem(KEY);if(t&&now.getTime()-t<DAYS*864e5)return}catch(e){}
+  function track(a){try{(window.dataLayer=window.dataLayer||[]).push({event:'festive_popup',festive_action:a})}catch(e){}}
+  var last=null;
+  function open(){
+    var bk=document.getElementById('booking'),mn=document.getElementById('mnav');
+    if((bk&&bk.classList.contains('open'))||(mn&&mn.classList.contains('show')))return;
+    last=document.activeElement;el.hidden=false;el.offsetWidth;el.classList.add('on');
+    document.documentElement.style.overflow='hidden';
+    setTimeout(function(){try{el.querySelector('.fs-x').focus({preventScroll:true})}catch(e){}},120);track('view');
+  }
+  function close(a){
+    if(!el.classList.contains('on'))return;
+    el.classList.remove('on');document.documentElement.style.overflow='';
+    try{localStorage.setItem(KEY,String(Date.now()))}catch(e){}
+    setTimeout(function(){el.hidden=true},400);
+    if(last&&last.focus)try{last.focus({preventScroll:true})}catch(e){}
+    track(a||'close');
+  }
+  el.addEventListener('click',function(e){
+    var c=e.target.closest('.fs-card');
+    if(c){try{localStorage.setItem(KEY,String(Date.now()))}catch(x){}track(c.getAttribute('data-fs'));return}
+    if(e.target.closest('[data-fs-close]'))close();
+  });
+  document.addEventListener('keydown',function(e){
+    if(!el.classList.contains('on'))return;
+    if(e.key==='Escape'){close();return}
+    if(e.key==='Tab'){var f=el.querySelectorAll('button,a[href]'),a=f[0],z=f[f.length-1];
+      if(e.shiftKey&&document.activeElement===a){e.preventDefault();z.focus()}
+      else if(!e.shiftKey&&document.activeElement===z){e.preventDefault();a.focus()}}
+  });
+  setTimeout(open,1400);
+})();
+</script>
+"""
+
+
+def add_festive_popup(doc):
+    """Home page only: a pop-up for Christmas Day and New Year's Eve. It retires itself after the dates pass."""
+    assert '</body>' in doc
+    return doc.replace('</body>', FESTIVE + '</body>', 1)
+
+
 def notfound_page():
     """Shown by the host for any address that does not exist."""
     btn = '<a class="btn btn-cream" href="index.html">Back to the home page <span class="ar">→</span></a><a class="btn btn-ghost" href="menu.html">See the menu</a>'
@@ -465,7 +574,8 @@ def build():
             built[path] = relink(doc, path)
 
     for path, doc in built.items():
-        built[path] = add_tracking(hide_unconnected_newsletter(doc))
+        doc = add_tracking(hide_unconnected_newsletter(doc))
+        built[path] = add_festive_popup(doc) if path == '' else doc
         write(path, built[path])
 
     # the "page not found" page. It can be shown at any address, so its links are worked out from the site root.
