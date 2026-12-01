@@ -8,6 +8,7 @@ in a Google Sheet and emails it to the right inbox:
 | Contact form | hello@maroush.com |
 | Contact form with the topic "Catering" | catering@maroush.com |
 | Private dining form | hello@maroush.com |
+| A blind copy of every enquiry | maroush@thewonder.group |
 
 The catering page uses Maroush's own Google Form, embedded on the page. The newsletter box goes to Mailchimp.
 
@@ -27,5 +28,5 @@ with the guest's address as the reply-to.
 
 ## Changing where things go
 
-Edit the `INBOX` addresses at the top of the script, then **Deploy > Manage deployments > Edit > New version**.
+Edit the `INBOX` addresses (or `COPY_TO`) at the top of the script, then **Deploy > Manage deployments > Edit > New version**.
 The web app URL stays the same, so the website does not need to change.

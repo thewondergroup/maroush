@@ -8,6 +8,7 @@
  *   Contact form                     -> hello@maroush.com
  *   Contact form, topic "Catering"   -> catering@maroush.com
  *   Private dining form              -> hello@maroush.com
+ *   A blind copy of everything       -> maroush@thewonder.group
  *
  * Catering enquiries from the catering page use Maroush's own Google Form, not this script.
  * Setup steps are in README.md in this folder.
@@ -18,6 +19,10 @@ var INBOX = {
   catering: 'catering@maroush.com',
   privateDining: 'hello@maroush.com'
 };
+
+// A copy of every enquiry also goes here (blind copy, so it does not show on the email Maroush receives).
+// Set to '' to switch the copy off.
+var COPY_TO = 'maroush@thewonder.group';
 
 // Field names sent by the website, with the label to show in the sheet and the email.
 var FORMS = {
@@ -62,12 +67,14 @@ function doPost(e) {
     // 2. Email it
     var lines = form.fields.map(function (f) { return f[1] + ': ' + (clean(p[f[0]]) || '-'); });
     var topic = key === 'contact' && clean(p['m-topic']) ? ' (' + clean(p['m-topic']) + ')' : '';
-    MailApp.sendEmail({
+    var mail = {
       to: to,
       replyTo: email,
       subject: 'Website: ' + form.title + topic + ' from ' + (clean(p[form.name]) || email),
       body: lines.join('\n') + '\n\nSent from: ' + (clean(p.page) || 'maroush.com') + '\nReply to this email to answer the guest directly.'
-    });
+    };
+    if (COPY_TO) mail.bcc = COPY_TO;
+    MailApp.sendEmail(mail);
 
     return reply({ ok: true });
   } catch (err) {
