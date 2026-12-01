@@ -978,7 +978,7 @@ def field(id_, label, kind='text', req=False, opts=None, full=False, ph_=''):
 
 # Where the contact and private dining forms post to: the Google Apps Script web app in forms/google-apps-script.gs.
 # Paste its web app URL here once it is deployed. Routing to the right inbox happens inside that script.
-FORM_ENDPOINT = ''
+FORM_ENDPOINT = 'https://script.google.com/macros/s/AKfycbwytZKN60rqz4u05KlneBZqOqkWgvHRjqDnXfeWTqbit43kK8bRWnkfhYVZ-SWL-7MIrQ/exec'
 
 def form(id_, fields, button, fallback, name, catering=''):
     alt = f' data-fallback-catering="{catering}"' if catering else ''

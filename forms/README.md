@@ -23,7 +23,7 @@ with the guest's address as the reply-to.
 5. Set **Execute as: Me** and **Who has access: Anyone**, then click **Deploy**.
 6. Approve the permissions Google asks for (the sheet and sending email).
 7. Copy the **Web app URL**. It ends in `/exec`.
-8. Paste that URL into `FORM_ENDPOINT` in `src/build.py`, rebuild, and copy the pages to the live repo.
+8. Paste that URL into `FORM_ENDPOINT` in `src/build.py`, rebuild, and copy the pages to the live repo. (Done on 1 December 2026.)
 
 ## Changing where things go
 
