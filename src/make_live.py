@@ -323,6 +323,25 @@ OWN_META = {
                            'Live music and dancing at Maroush in London. Next: New Year’s Eve at Crockers Folly, with a live singer and two ballet dancers from 8pm until 3am.'),
 }
 
+def notfound_page():
+    """Shown by the host for any address that does not exist."""
+    btn = '<a class="btn btn-cream" href="index.html">Back to the home page <span class="ar">→</span></a><a class="btn btn-ghost" href="menu.html">See the menu</a>'
+    return shell(hero('Page not found', 'Sorry, that', 'page has moved', 'The page you were looking for is not here. Try one of these instead.', 'mezze-table.webp', 'soft', btn) + '''
+  <section class="section">
+    <div class="wrap">
+      <div class="head"><div><div class="label">Looking for something?</div><h2>Find your way<br><span class="it">around Maroush</span></h2></div>
+        <p>Book a table, see the menu, or find your nearest Maroush.</p></div>
+      <p style="margin:0;text-align:center;display:flex;gap:12px;justify-content:center;flex-wrap:wrap"><a class="btn btn-red" href="restaurants.html">Our restaurants <span class="ar">→</span></a><a class="btn btn-ghost" href="menu.html">Menu</a><a class="btn btn-ghost" href="catering.html">Catering</a><a class="btn btn-ghost" href="contact.html">Contact</a></p>
+    </div>
+  </section>''')
+
+
+def hide_unconnected_newsletter(doc):
+    """The sign-up box is left off the launch site until it has somewhere to send addresses (Mailchimp).
+    Give the form in make_refined.py a data-endpoint and it comes back by itself."""
+    return re.sub(r'<section class="rnews">(?:(?!</section>).)*data-endpoint=""(?:(?!</section>).)*</section>\n?', '', doc, flags=re.S)
+
+
 EXTRA = {
     'privacy-policy': (privacy_page, 'frontage.webp'),
     'allergen-and-calorie': (allergen_page, 'mezze-table.webp'),
@@ -446,12 +465,20 @@ def build():
             built[path] = relink(doc, path)
 
     for path, doc in built.items():
-        built[path] = add_tracking(doc)
+        built[path] = add_tracking(hide_unconnected_newsletter(doc))
         write(path, built[path])
+
+    # the "page not found" page. It can be shown at any address, so its links are worked out from the site root.
+    nf = relink(set_meta(footer_links(notfound_page()), '', 'Page not found | Maroush', 'Sorry, that page is not here. Book a table, see the menu or find your nearest Maroush.'), '')
+    nf = re.sub(r'<link rel="canonical"[^>]*>\n|<meta property="og:url"[^>]*>\n', '', nf)
+    nf = nf.replace('<meta charset="utf-8">\n', '<meta charset="utf-8">\n<base href="/">\n<meta name="robots" content="noindex">\n', 1)
+    nf = add_tracking(hide_unconnected_newsletter(nf))
+    open(os.path.join(OUT, '404.html'), 'w', encoding='utf-8').write(nf)
+    extra_docs = [nf]
 
     # assets: only what the pages use
     used = set()
-    for doc in built.values():
+    for doc in list(built.values()) + extra_docs:
         used |= set(re.findall(r'assets/([\w\-./]+\.\w+)', doc))
     for css in [u for u in list(used) if u.endswith(('.css', '.js'))]:
         t = open(os.path.join(ROOT, 'assets', css), encoding='utf-8').read()
