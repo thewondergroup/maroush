@@ -57,6 +57,12 @@ def relink(doc, path):
             unknown.add(slug); return m.group(0)
         return f'href="{(pre + URLMAP[slug]) or "./"}{frag}"'
     doc = re.sub(r'href="([\w-]+)\.html(#[^"]*)?"', page, doc)
+
+    # files copied over from the live site (content/live_files) are linked from this site, at the same path
+    def held(m):
+        rel = m.group(2)
+        return f'{m.group(1)}="{pre}{rel}"' if os.path.exists(os.path.join(LIVE_FILES, rel)) else m.group(0)
+    doc = re.sub(r'(href|src)="' + re.escape(SITE) + r'/(wp-content/[^"]+)"', held, doc)
     return doc.replace('../assets/', pre + 'assets/')
 
 
@@ -154,6 +160,8 @@ def privacy_page():
 
 
 ALLERGEN_PDF = SITE + '/wp-content/uploads/2026/09/Maroush-Allergen-Calorie-Menu-Sep-26.pdf'
+# Files copied from the live site, kept at their live paths so old links and printed QR codes keep working.
+LIVE_FILES = os.path.join(ROOT, 'content', 'live_files')
 
 
 def allergen_page():
@@ -440,6 +448,14 @@ def build():
     print(f'live addresses covered: {len(LIVE_PATHS) - len(gone)} of {len(LIVE_PATHS)}')
     if gone:
         print('  not yet built:', len([g for g in gone if g.startswith("/blog/")]), 'blog addresses,', [g for g in gone if not g.startswith('/blog/')])
+    # files copied from the live site go in at the same paths
+    held = 0
+    for d, _, files in os.walk(LIVE_FILES):
+        for f in files:
+            rel = os.path.relpath(os.path.join(d, f), LIVE_FILES)
+            os.makedirs(os.path.dirname(os.path.join(OUT, rel)), exist_ok=True)
+            shutil.copy(os.path.join(d, f), os.path.join(OUT, rel)); held += 1
+    print('files kept at their live addresses:', held)
     # the allergen PDF: printed QR codes in the restaurants open this exact address, so it has to sit at the same path
     pdf = ALLERGEN_PDF.replace(SITE + '/', '')
     print('allergen PDF for the QR codes:', 'in place' if os.path.exists(os.path.join(OUT, pdf)) else 'NOT YET COPIED to ' + pdf)
