@@ -364,3 +364,6 @@ body.rf{overflow-x:clip}
 .rfoot-b small a:hover{color:#fff}
 @media (max-width:900px){.bloggrid{grid-template-columns:1fr 1fr}.pressgrid.three{grid-template-columns:1fr}.pgrid{grid-template-columns:1fr 1fr}}
 @media (max-width:640px){.bloggrid,.pressgrid{grid-template-columns:1fr}.rf .prose{font-size:16.5px}.presscard{padding:24px 22px}.atable td:first-child{width:auto}}
+/* Booking links carry the old site's button class so Tag Manager's booking trigger still fires (see make_live.py).
+   The click has to land on the link itself, not on the text inside it. */
+a.elementor-button *{pointer-events:none}

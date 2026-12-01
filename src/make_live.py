@@ -160,6 +160,35 @@ def privacy_page():
 
 
 ALLERGEN_PDF = SITE + '/wp-content/uploads/2026/09/Maroush-Allergen-Calorie-Menu-Sep-26.pdf'
+# Google Tag Manager, as supplied for maroush.com. The container loads Google Analytics, the Meta pixel and Clarity.
+GTM_HEAD = """<!-- Google Tag Manager -->
+<script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
+new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
+j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
+'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
+})(window,document,'script','dataLayer','GTM-MHZR55W8');</script>
+<!-- End Google Tag Manager -->
+"""
+GTM_BODY = """<!-- Google Tag Manager (noscript) -->
+<noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-MHZR55W8"
+height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+<!-- End Google Tag Manager (noscript) -->
+"""
+
+
+def add_tracking(doc):
+    """Tag Manager on every page: the script first thing in the head, the noscript part first thing in the body."""
+    assert '<meta charset="utf-8">\n' in doc and '<body' in doc
+    doc = doc.replace('<meta charset="utf-8">\n', '<meta charset="utf-8">\n' + GTM_HEAD, 1)
+    doc = re.sub(r'(<body[^>]*>)\n?', lambda m: m.group(1) + '\n' + GTM_BODY, doc, count=1)
+    # The container's booking trigger fires on a click whose class contains "elementor-button" (the old site's
+    # button class). Putting that class on the OpenTable links keeps "book_now_click" and the Meta
+    # "BookingStarted" event working with no change in Tag Manager. See .elementor-button in refined.css.
+    doc = re.sub(r'<a class="([^"]*)"( href="https://www\.opentable\.)', r'<a class="\1 elementor-button"\2', doc)
+    doc = doc.replace('<a id="bkGo"', '<a id="bkGo" class="elementor-button"')
+    return doc
+
+
 # Files copied from the live site, kept at their live paths so old links and printed QR codes keep working.
 LIVE_FILES = os.path.join(ROOT, 'content', 'live_files')
 
@@ -417,7 +446,8 @@ def build():
             built[path] = relink(doc, path)
 
     for path, doc in built.items():
-        write(path, doc)
+        built[path] = add_tracking(doc)
+        write(path, built[path])
 
     # assets: only what the pages use
     used = set()
