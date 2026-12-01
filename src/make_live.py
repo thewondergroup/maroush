@@ -257,18 +257,34 @@ def feast_page():
 
 
 def live_page():
-    btn = '<a class="btn btn-cream" href="mailto:parkroyal@maroush.com">Book now <span class="ar">→</span></a><a class="btn btn-ghost" href="mailto:parkroyal@maroush.com">Enquire now</a>'
-    return shell(hero('Live music &amp; belly dancing', 'Live', 'entertainment', 'Lebanese live music and belly dancing at Maroush Park Royal every weekend.', 'party.jpg', 'soft', btn) + '''
+    """Maroush Park Royal, which the live site's version of this page advertises, has closed.
+    The address is kept, and the page points to the next night with live music instead."""
+    btn = '<a class="btn btn-cream" href="new-years-eve.html">New Year’s Eve <span class="ar">→</span></a><a class="btn btn-ghost" href="private-dining.html">Private dining</a>'
+    return shell(hero('Music &amp; dancing', 'Live', 'entertainment', 'The next night of live music and dancing at Maroush is New Year’s Eve at Crockers Folly, St John’s Wood.', 'party.jpg', 'soft', btn) + '''
+  <section class="section">
+    <div class="wrap">
+      <div class="head"><div><div class="label">31 December · Crockers Folly</div><h2>New Year’s Eve<br><span class="it">Dine &amp; Dance</span></h2></div>
+        <p>See in 2027 with a Lebanese feast, a live singer and two ballet dancers, from 8pm until 3am. £120 a head in the bar, £140 in the Lords Room and the Marble Room.</p></div>
+      <p style="margin:0;text-align:center"><a class="btn btn-red" href="new-years-eve.html">See the night and the menu <span class="ar">→</span></a></p>
+    </div>
+  </section>
+
   <section class="section lords">
     <div class="wrap" style="display:block">
-      <div class="lords-copy" style="margin-bottom:28px"><div class="label">To book</div><h2>Live entertainment<br><span class="it">at Park Royal</span></h2></div>
+      <div class="lords-copy" style="margin-bottom:28px"><div class="label">Your own celebration</div><h2>Private dining<br><span class="it">at Crockers Folly</span></h2><p>Planning a party? Tell us about it and the team will help you plan the evening.</p></div>
       <div class="xbook">
-        <div><span class="label">Call or email</span><b class="sel"><a href="tel:+442045536610">020 4553 6610</a></b><span class="sel"><a href="mailto:parkroyal@maroush.com">parkroyal@maroush.com</a></span></div>
-        <div class="btns"><a class="btn btn-cream" href="mailto:parkroyal@maroush.com">Enquire now <span class="ar">→</span></a></div>
+        <div><span class="label">Call or email</span><b class="sel"><a href="tel:+442072899898">020 7289 9898</a></b><span class="sel"><a href="mailto:hello@maroush.com">hello@maroush.com</a></span></div>
+        <div class="btns"><a class="btn btn-cream" href="private-dining.html">Private dining <span class="ar">→</span></a><a class="btn btn-ghost" href="contact.html">Contact us</a></div>
       </div>
     </div>
   </section>''')
 
+
+# pages whose live title and description no longer fit
+OWN_META = {
+    'live-entertainment': ('Live entertainment at Maroush London | Music and dancing',
+                           'Live music and dancing at Maroush in London. Next: New Year’s Eve at Crockers Folly, with a live singer and two ballet dancers from 8pm until 3am.'),
+}
 
 EXTRA = {
     'privacy-policy': (privacy_page, 'frontage.webp'),
@@ -379,8 +395,8 @@ def build():
     # 2. the pages only the live site had
     for slug, (fn, image) in EXTRA.items():
         path = URLMAP[slug]
-        live = LIVE_META['/' + path]
-        doc = set_meta(footer_links(fn()), path, live['title'], live['desc'], image)
+        title, desc = OWN_META.get(slug) or (LIVE_META['/' + path]['title'], LIVE_META['/' + path]['desc'])
+        doc = set_meta(footer_links(fn()), path, title, desc, image)
         built[path] = relink(doc, path)
 
     # 3. the blog
