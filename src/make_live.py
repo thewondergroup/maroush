@@ -440,6 +440,9 @@ def build():
     print(f'live addresses covered: {len(LIVE_PATHS) - len(gone)} of {len(LIVE_PATHS)}')
     if gone:
         print('  not yet built:', len([g for g in gone if g.startswith("/blog/")]), 'blog addresses,', [g for g in gone if not g.startswith('/blog/')])
+    # the allergen PDF: printed QR codes in the restaurants open this exact address, so it has to sit at the same path
+    pdf = ALLERGEN_PDF.replace(SITE + '/', '')
+    print('allergen PDF for the QR codes:', 'in place' if os.path.exists(os.path.join(OUT, pdf)) else 'NOT YET COPIED to ' + pdf)
     if missing:
         print('  MISSING ASSETS:', missing)
     if unknown:
