@@ -14,8 +14,7 @@ IG = '<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="3.5" width="1
 FB = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 8.5V7c0-.8.5-1 1-1h2V3h-2.5C11.9 3 10.5 4.7 10.5 7v1.5h-2v3h2V21H14v-9.5h2.6l.4-3H14z"/></svg>'
 
 UBAR = f'''<div class="ubar">
-  <div class="ub-soc"><a href="https://www.instagram.com/maroush/" target="_blank" rel="noopener" aria-label="Maroush on Instagram">{IG}</a><a href="https://www.facebook.com/maroushgroup" target="_blank" rel="noopener" aria-label="Maroush on Facebook">{FB}</a></div>
-  <div class="ub-note"><b>Lebanese cuisine since 1981</b><i aria-hidden="true"></i><span>Six restaurants across London</span></div>
+  <div class="ub-soc"><a href="https://www.instagram.com/maroush/" target="_blank" rel="noopener" aria-label="Maroush on Instagram">{IG}</a><a href="https://www.facebook.com/maroushgroup" target="_blank" rel="noopener" aria-label="Maroush on Facebook">{FB}</a><b class="ub-since">Lebanese cuisine since 1981</b></div>
   <div class="ub-act"><a class="ub-link" href="{UBER}" target="_blank" rel="noopener">Delivery &amp; collection</a><button class="ub-red" type="button" data-book>Book a table</button></div>
 </div>
 '''
@@ -209,7 +208,7 @@ FOOT = f'''<footer class="rfoot">
         <a href="about.html">About</a><a href="menu.html">Menu</a><a href="lunch.html">Lunch offer</a><a href="christmas.html">Christmas Day</a><a href="new-years-eve.html">New Year’s Eve</a><a href="private-dining.html">Private dining</a><a href="catering.html">Events &amp; catering</a><a href="contact.html">Contact</a>
       </div>
       <div><h4>Contact</h4>
-        <span class="sel">020 7723 3666</span><span class="sel">hello@maroush.com</span><a href="{UBER}" target="_blank" rel="noopener">Delivery &amp; collection</a>
+        <a href="tel:+442077233666">020 7723 3666</a><a href="mailto:hello@maroush.com">hello@maroush.com</a><a href="{UBER}" target="_blank" rel="noopener">Delivery &amp; collection</a>
       </div>
       <div><h4>Follow</h4>
         <div class="soc"><a href="https://www.instagram.com/maroush/" target="_blank" rel="noopener" aria-label="Instagram">{IG}</a><a href="https://www.facebook.com/maroushgroup" target="_blank" rel="noopener" aria-label="Facebook">{FB}</a></div>
@@ -237,8 +236,8 @@ def inner_hero(s, slug):
         bg, kind = f'<img src="{art.group(1) if art else "../assets/mezze-table.webp"}" alt="" aria-hidden="true">', 'soft'
     return s[:m.end()] + f'\n    <div class="hero-bg {kind}">{bg}</div>' + s[m.end():]
 
-def split_header(s):
-    """Logo in the centre with the menu either side: Restaurants, Menu, Christmas, New Year's Eve | logo | the rest."""
+def split_header(s, slug=''):
+    """Logo in the centre with the menu either side: Restaurants, Menu, Christmas, New Year's Eve | logo | the rest, then Contact."""
     a = s.index('<header class="top"'); b = s.index('</header>', a)
     h = s[a:b]
     logo = re.search(r'\s*<a class="logo".*?</a>', h, re.S).group(0)
@@ -246,6 +245,8 @@ def split_header(s):
     inner = h[h.index('>', n0) + 1:n1 - len('</nav>')]
     cut = inner.rfind('<a href="private-dining.html"')
     left, right = inner[:cut].rstrip(), inner[cut:].rstrip()
+    cur = ' aria-current="page"' if slug == 'contact' else ''
+    right += f'\n      <a href="contact.html"{cur}>Contact</a>'
     new = (f'<nav class="nav nav-l" aria-label="Main">{left}\n    </nav>{logo}\n'
            f'    <nav class="nav nav-r" aria-label="More">\n      {right}\n    </nav>')
     h = h.replace(logo, '', 1)
@@ -267,7 +268,7 @@ for f in glob.glob(os.path.join(ROOT, '*.html')):
                   '<link rel="stylesheet" href="../assets/site.css">\n<link rel="stylesheet" href="../assets/classic.css">\n' + FONTS + '\n<link rel="stylesheet" href="../assets/refined.css">')
     s = re.sub(r'<a class="announce".*?</a>\s*', '', s, count=1, flags=re.S)
     s = re.sub(r'(<a class="mfeat"[^>]*>\s*<div class="ph">)<video[^>]*></video>', r'\1<img src="../assets/room-crockers.webp" alt="The Lords Dining Room at Crockers Folly">', s)
-    s = split_header(s)
+    s = split_header(s, slug)
     s = s.replace('<header class="top"', UBAR + '<header class="top"', 1)
     s = re.sub(r'<footer>.*?</footer>', lambda m: NEWS + FOOT, s, count=1, flags=re.S)
     if name == 'index.html':

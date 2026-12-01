@@ -679,3 +679,5 @@ a.mfeat{text-decoration:none;color:var(--cream)}
 .gform{background:#fff;border:1.5px solid var(--line);border-radius:12px;overflow:hidden;min-width:0}.gform iframe{display:block;width:100%;height:1910px;border:0}.gform-alt{margin:0;padding:14px 18px;font-size:14px;color:var(--muted);border-top:1px solid var(--line)}.gform-alt a{color:var(--red);font-weight:600}@media (min-width:761px){.enquire.has-gform .enq-copy{position:sticky;top:120px}}@media (max-width:640px){.gform iframe{height:2150px}}
 
 .form .hp{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
+
+.sel a{color:inherit;text-decoration:none}.sel a:hover{text-decoration:underline;text-underline-offset:3px}

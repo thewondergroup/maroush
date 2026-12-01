@@ -160,6 +160,20 @@ def ot_link(k):
     r = OT_RID[k]
     return f'https://www.opentable.co.uk/restref/client/?rid={r}&amp;restref={r}&amp;lang=en-GB&amp;ot_source=Restaurant%20website'
 
+
+# Every email address and phone number shown on the site is a link: tap to email, tap to call.
+def linkify(doc):
+    def one(m):
+        tag, cls, rest, txt = m.group(1), m.group(2), m.group(3), m.group(4).strip()
+        if re.fullmatch(r'[\w.+-]+@[\w-]+(\.[\w-]+)+', txt):
+            href = 'mailto:' + txt
+        elif re.fullmatch(r'0[\d ]{9,13}', txt):
+            href = 'tel:+44' + txt.replace(' ', '')[1:]
+        else:
+            return m.group(0)
+        return f'<{tag} class="{cls}"{rest}><a href="{href}">{txt}</a></{tag}>'
+    return re.sub(r'<(\w+) class="(sel[^"]*)"([^>]*)>([^<]+)</\1>', one, doc)
+
 # ---------------------------------------------------------------- shared chrome
 def head(title, desc):
     return f'''<title>{title}</title>
@@ -1465,6 +1479,7 @@ def build():
                '<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">\n'
                + inner.replace('\n<header class="top"', '\n</head>\n<body>\n<header class="top"', 1)
                + '\n</body>\n</html>\n')
+        doc = linkify(doc)
         open(os.path.join(DIST, slug + '.html'), 'w').write(doc)
         if slug == 'index':
             open(os.path.join(ROOT, 'artifact-index.html'), 'w').write(inner)
