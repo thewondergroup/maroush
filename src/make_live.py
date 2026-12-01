@@ -69,7 +69,7 @@ def set_meta(doc, path, title=None, desc=None, image=None):
         doc = re.sub(r'<meta property="og:description" content="[^"]*">', f'<meta property="og:description" content="{esc(desc)}">', doc, count=1)
     extra = f'<link rel="canonical" href="{SITE}/{path}">\n<meta property="og:url" content="{SITE}/{path}">\n<meta property="og:type" content="website">\n'
     if image:
-        extra += f'<meta property="og:image" content="{SITE}/assets/{image}">\n'
+        extra += f'<meta property="og:image" content="{image if image.startswith("http") else SITE + "/assets/" + image}">\n'
     return doc.replace('<link rel="icon"', extra + '<link rel="icon"', 1)
 
 
@@ -317,8 +317,8 @@ def post_links(body):
 
 
 def blog_card(p):
-    img = f'<div class="ph"><img src="../assets/blog/{p["image"]}" alt="{esc(p.get("imageAlt") or p["title"])}" loading="lazy"></div>' if p.get('image') else ''
-    return f'''<a class="bcard" href="blog--{p['slug']}.html">{img}<span class="label">{nice_date(p['pub'])}</span><h3>{esc(p['title'])}</h3><p>{esc(p['desc'])}</p><em>Read more →</em></a>'''
+    # article photos still load from the live site's own upload folder: see MIRROR below
+    return f'''<a class="bcard" href="blog--{p['slug']}.html"><div class="ph"><img src="{esc(p['img'])}" alt="{esc(p['title'])}" loading="lazy"></div><span class="label">{nice_date(p['pub'])}</span><h3>{esc(p['title'])}</h3><p>{esc(p['desc'])}</p><em>Read more →</em></a>'''
 
 
 def blog_index():
@@ -334,10 +334,9 @@ def blog_index():
 def blog_post(p, i):
     others = [q for q in POSTS if q['slug'] != p['slug']]
     more = ''.join(blog_card(q) for q in (others[i % len(others):] + others)[:3]) if others else ''
-    bg = f'blog/{p["image"]}' if p.get('image') else 'mezze-table.webp'
-    lead = f'<div class="ph postimg"><img src="../assets/blog/{p["image"]}" alt="{esc(p.get("imageAlt") or p["title"])}"></div>' if p.get('image') else ''
+    lead = '' if p.get('imgInBody') else f'<div class="ph postimg"><img src="{esc(p["img"])}" alt="{esc(p["title"])}"></div>'
     return shell(f'''  <section class="hero solo post-hero">
-    <div class="hero-bg soft"><img src="../assets/{bg}" alt="" aria-hidden="true"></div>
+    <div class="hero-bg soft"><img src="{esc(p['img'])}" alt="" aria-hidden="true"></div>
     <div class="wrap">
       <div class="hero-copy">
         <div class="label"><a href="blog.html">Blog</a> · {nice_date(p['pub'])}</div>
@@ -405,7 +404,7 @@ def build():
         built['blog/'] = relink(set_meta(footer_links(blog_index()), 'blog/', live['title'], live['desc']), 'blog/')
         for i, p in enumerate(POSTS):
             path = URLMAP['blog--' + p['slug']]
-            doc = set_meta(footer_links(blog_post(p, i)), path, p.get('seoTitle') or p['title'], p['desc'])
+            doc = set_meta(footer_links(blog_post(p, i)), path, p.get('seoTitle') or p['title'], p['desc'], p['img'])
             doc = doc.replace('<meta property="og:type" content="website">', f'<meta property="og:type" content="article">\n<meta property="article:published_time" content="{p["pub"]}">')
             built[path] = relink(doc, path)
 
