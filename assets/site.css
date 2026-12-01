@@ -675,3 +675,5 @@ a.mfeat{text-decoration:none;color:var(--cream)}
 .nav a,.top-r .btn{white-space:nowrap}.nav{gap:clamp(18px,1.9vw,30px)}@media (max-width:1400px){.nav a{font-size:19px}}@media (max-width:1240px){.nav{display:none}.menu-btn{display:inline-block}}
 
 .steps.facts li::before{content:none}.steps.facts .label{margin:0}.steps.facts b{font-size:26px}
+
+.gform{background:#fff;border:1.5px solid var(--line);border-radius:12px;overflow:hidden;min-width:0}.gform iframe{display:block;width:100%;height:1910px;border:0}.gform-alt{margin:0;padding:14px 18px;font-size:14px;color:var(--muted);border-top:1px solid var(--line)}.gform-alt a{color:var(--red);font-weight:600}@media (min-width:761px){.enquire.has-gform .enq-copy{position:sticky;top:120px}}@media (max-width:640px){.gform iframe{height:2150px}}

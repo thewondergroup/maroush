@@ -983,6 +983,8 @@ def form(id_, fields, button, fallback):
       </form>'''
 
 # ---------------------------------------------------------------- catering
+# The catering enquiry form is Maroush's own Google Form (the same one the live site embeds)
+CATERING_FORM = 'https://docs.google.com/forms/d/e/1FAIpQLScoM_Eve5X1eh26TcBFCqVybA_BVbl2uMlGm8tx6ns6ojHm_Q/viewform'
 PAGES['catering'] = ('Maroush Events and Catering', "Lebanese catering and private events from Maroush: weddings, corporate events, private parties and intimate dinners across London, with chefs and waiting staff. Free quotes.",
   crumbs(('', 'Events &amp; catering')) + f'''<main>
   <section class="hero rest">
@@ -1030,21 +1032,18 @@ PAGES['catering'] = ('Maroush Events and Catering', "Lebanese catering and priva
   </section>
 
   <section class="section" id="enquire">
-    <div class="wrap enquire">
+    <div class="wrap enquire has-gform">
       <div class="enq-copy">
         <div class="label">Get a quote</div>
         <h2>Tell us about<br><span class="it">your event</span></h2>
-        <p>Pricing depends on your location, guest numbers and menu. Send us the details and we’ll come back with a free quote.</p>
+        <p>Pricing depends on your location, guest numbers and menu. Fill in the enquiry form and we’ll come back with a free quote.</p>
         <dl class="contact-dl"><dt>Email</dt><dd class="sel">catering@maroush.com</dd><dt>Phone</dt><dd class="sel">020 7723 3666</dd></dl>
         <p class="small">Planning dinner in one of our restaurants? See <a href="private-dining.html">private dining</a>.</p>
       </div>
-      {form('cateringForm', [
-        field('c-name', 'Your name', req=True), field('c-email', 'Email', 'email', req=True),
-        field('c-phone', 'Phone', 'tel'), field('c-date', 'Event date', 'date'),
-        field('c-guests', 'Number of guests', 'number'),
-        field('c-type', 'Type of event', 'select', opts=['Wedding', 'Corporate', 'Private party', 'Intimate dinner', 'Other']),
-        field('c-msg', 'Tell us more', 'textarea', full=True, ph_='Venue, timings, dietary needs, anything else'),
-      ], 'Send enquiry', 'catering@maroush.com')}
+      <div class="gform">
+        <iframe src="{CATERING_FORM}?embedded=true" title="Maroush catering enquiry form" loading="lazy">Loading…</iframe>
+        <p class="gform-alt">Form not showing? <a href="{CATERING_FORM}" target="_blank" rel="noopener">Open the enquiry form in a new tab ↗</a> or email <span class="sel">catering@maroush.com</span>.</p>
+      </div>
     </div>
   </section>
 </main>''')
