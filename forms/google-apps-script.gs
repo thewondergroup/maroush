@@ -9,6 +9,7 @@
  *   Contact form, topic "Catering"   -> catering@maroush.com
  *   Private dining form              -> hello@maroush.com
  *   A blind copy of everything       -> maroush@thewonder.group
+ *   Every email shows as coming from "Maroush Website"
  *
  * Catering enquiries from the catering page use Maroush's own Google Form, not this script.
  * Setup steps are in README.md in this folder.
@@ -23,6 +24,9 @@ var INBOX = {
 // A copy of every enquiry also goes here (blind copy, so it does not show on the email Maroush receives).
 // Set to '' to switch the copy off.
 var COPY_TO = 'maroush@thewonder.group';
+
+// The name the emails show as coming from. The address behind it is the Google account that deployed this script.
+var SENDER_NAME = 'Maroush Website';
 
 // Field names sent by the website, with the label to show in the sheet and the email.
 var FORMS = {
@@ -69,6 +73,7 @@ function doPost(e) {
     var topic = key === 'contact' && clean(p['m-topic']) ? ' (' + clean(p['m-topic']) + ')' : '';
     var mail = {
       to: to,
+      name: SENDER_NAME,
       replyTo: email,
       subject: 'Website: ' + form.title + topic + ' from ' + (clean(p[form.name]) || email),
       body: lines.join('\n') + '\n\nSent from: ' + (clean(p.page) || 'maroush.com') + '\nReply to this email to answer the guest directly.'

@@ -28,5 +28,5 @@ with the guest's address as the reply-to.
 
 ## Changing where things go
 
-Edit the `INBOX` addresses (or `COPY_TO`) at the top of the script, then **Deploy > Manage deployments > Edit > New version**.
+Edit the `INBOX` addresses, `COPY_TO` or `SENDER_NAME` (the name the emails show as coming from) at the top of the script, then **Deploy > Manage deployments > Edit > New version**.
 The web app URL stays the same, so the website does not need to change.
