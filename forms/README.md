@@ -30,3 +30,10 @@ with the guest's address as the reply-to.
 
 Edit the `INBOX` addresses, `COPY_TO` or `SENDER_NAME` (the name the emails show as coming from) at the top of the script, then **Deploy > Manage deployments > Edit > New version**.
 The web app URL stays the same, so the website does not need to change.
+
+## The catering page form
+
+The catering page uses Maroush's own Google Form, which does not pass through the script above.
+`catering-form-email.gs` goes inside that form (three dots > Apps Script) and emails each response to
+catering@maroush.com with a blind copy to maroush@thewonder.group. It needs one trigger:
+function `onFormSubmit`, event source "From form", event type "On form submit".
