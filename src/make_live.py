@@ -539,6 +539,13 @@ def write(path, doc):
 
 
 def build():
+    # SAFETY: since launch (1 December 2026) the live repo, thewondergroup/maroush2, has been edited directly:
+    # cookie consent banner, structured data, breadcrumbs, new blog posts and menu PDFs. None of that is in this
+    # generator, so rebuilding over the live repo would wipe it. Edit the live repo's files directly instead.
+    # Building into another folder (for a preview) is fine.
+    if os.path.exists(os.path.join(OUT, 'assets', 'consent.js')) and '--overwrite-live' not in sys.argv:
+        sys.exit('STOPPED: ' + OUT + ' holds work made directly on the live site since launch (consent banner, structured '
+                 'data, newer blog posts). Rebuilding would wipe it. Edit that repo directly, or build into another folder.')
     os.makedirs(OUT, exist_ok=True)
     # clear what a previous build wrote (keeps .git, README and anything else)
     for f in glob.glob(os.path.join(OUT, '*.html')):

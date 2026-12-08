@@ -1189,7 +1189,7 @@ def xmas_page():
     </div>
   </section>
 
-  ''' + nye_band() + '''
+  ''' + nye_band() + f'''
 
   <section class="section">
     <div class="wrap">
