@@ -1,0 +1,153 @@
+/* Christmas and New Year's Eve pages.
+   Loaded only on /christmas/ and /new-years/. Everything here is prefixed fx- so it cannot touch other pages. */
+
+.fx-hero,.fx-reel,.fx-sec,.fx-close{--fxbg:#17171d}
+.fx-xmas,.fx-xmas+.fx-sec{--fxbg:#33110d}
+
+/* ---------- Opening: copy on one side, film or photo on the other */
+.fx-hero{position:relative;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,43vw);min-height:min(calc(100vh - 40px),900px);background:var(--fxbg);color:#fff;overflow:hidden}
+.fx-hero-copy{position:relative;z-index:2;display:flex;flex-direction:column;justify-content:center;align-items:flex-start;padding:150px clamp(28px,5vw,80px) 76px max(40px,calc((100vw - 1280px)/2 + 20px))}
+.fx-hero-media{position:relative;min-height:600px;background:#0d0c0c}
+.fx-hero-media img,.fx-hero-media video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
+.fx-xmas .fx-hero-media img{transform:scale(1.2);transform-origin:58% 30%}
+.fx-hero-media::before{content:"";position:absolute;inset:0 0 auto;height:210px;background:linear-gradient(180deg,rgba(10,9,9,.72),rgba(10,9,9,0));z-index:1;pointer-events:none}
+.rf .fx-hero .label{color:var(--gold);margin:0}
+.rf .fx-hero h1{font-family:var(--display);font-weight:400;font-size:clamp(50px,7.4vw,118px);line-height:.98;letter-spacing:.04em;text-transform:uppercase;color:#fff;margin:22px 0 0}
+.rf .fx-hero h1::after{content:none}
+.fx-hero h1 span{display:block}
+.fx-hero h1 .g{color:var(--gold)}
+.fx-hero h1 .lead{font-size:.36em;letter-spacing:.3em;line-height:1.3;margin-bottom:.5em}
+.rf .fx-xmas h1{font-size:clamp(46px,6.1vw,96px)}
+.fx-hero-sub{max-width:44ch;margin:26px 0 0;font-size:18px;line-height:1.7;color:rgba(255,255,255,.86)}
+.fx-facts{display:grid;grid-template-columns:repeat(3,auto);justify-content:start;gap:0 clamp(22px,3vw,46px);margin:32px 0 0;padding:22px 0 0;border-top:1px solid rgba(207,166,112,.45)}
+.fx-facts dt{font:600 11px/1.3 var(--body);letter-spacing:.24em;text-transform:uppercase;color:var(--gold)}
+.fx-facts dd{margin:7px 0 0;font-family:var(--display);font-size:clamp(16px,1.45vw,20px);line-height:1.3;letter-spacing:.03em;color:#fff}
+.fx-btns{display:flex;flex-wrap:wrap;gap:10px;margin-top:34px}
+.rf .fx-hero .btn-ghost,.rf .fx-dark .btn-ghost,.rf .fx-close .btn-ghost{display:inline-flex;color:#fff;border-color:rgba(255,255,255,.72);background:transparent}
+.rf .fx-hero .btn-ghost:hover,.rf .fx-dark .btn-ghost:hover{background:#fff;border-color:#fff;color:var(--slate)}
+.rf .fx-xmas .btn-cream,.rf .fx-close .btn-cream{background:#fff;border-color:#fff;color:var(--red)}
+.rf .fx-xmas .btn-cream:hover,.rf .fx-close .btn-cream:hover{background:var(--slate);border-color:var(--slate);color:#fff}
+.rf .fx-close .btn-ghost:hover{background:#fff;border-color:#fff;color:var(--red)}
+
+/* ---------- A row of photos that slides sideways as the page scrolls */
+.fx-reel{overflow-x:auto;background:var(--fxbg);padding:clamp(34px,4.4vw,60px) 0 clamp(60px,6.5vw,92px)}
+.fx-reel.is-live{overflow:hidden}
+.fx-reel.lt{background:#fff;padding-top:0}
+.fx-reel-track{display:flex;gap:14px;width:max-content;padding-inline:20px;will-change:transform}
+.fx-reel figure{flex:none;margin:0;width:clamp(150px,15.6vw,226px);aspect-ratio:3/4;overflow:hidden;background:#111}
+.fx-reel figure:nth-child(even){transform:translateY(26px)}
+.fx-reel img{width:100%;height:100%;object-fit:cover;display:block}
+
+/* ---------- Sections */
+.fx-sec{padding-block:clamp(70px,8.6vw,124px)}
+.fx-wrap{max-width:1280px;margin-inline:auto;padding-inline:max(20px,env(safe-area-inset-left,0px)) max(20px,env(safe-area-inset-right,0px))}
+.fx-dark{background:var(--fxbg);color:#fff}
+.fx-paper{background:#f7f2ea}
+.rf .fx-sec h2{margin:14px 0 0}
+.rf .fx-sec h2::after,.rf .fx-close h2::after{content:none}
+.rf .fx-dark h2{color:#fff}
+.rf .fx-sec .label{margin:0}
+.fx-lede{max-width:46ch;margin:20px 0 0;color:var(--muted)}
+.fx-dark .fx-lede{color:rgba(255,255,255,.78)}
+.fx-split{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:clamp(40px,7vw,108px);align-items:center}
+.fx-split.rev{grid-template-columns:minmax(0,6fr) minmax(0,5fr)}
+.fx-split.big{grid-template-columns:minmax(0,7fr) minmax(0,5fr)}
+
+/* One framed photo */
+.fx-frame{margin:0 14px}
+.fx-frame img{display:block;width:100%;aspect-ratio:4/5;object-fit:cover;outline:1px solid var(--gold);outline-offset:13px}
+
+/* Two overlapping photos, or a photo and a film */
+.fx-duo{position:relative;padding:0 17% 13% 0}
+.fx-duo>img,.fx-duo>.fx-film{display:block;width:100%}
+.fx-duo>img{aspect-ratio:4/5;object-fit:cover}
+.fx-duo>img.wide{aspect-ratio:3/2}
+.fx-duo>:last-child{position:absolute;right:0;bottom:0;width:42%;border:8px solid var(--duo-edge,#17171d);box-sizing:border-box}
+.fx-duo>img:last-child{aspect-ratio:3/4}
+.fx-duo.tall{padding:0 14% 10% 0}
+.fx-duo.tall>:last-child{width:28%}
+.fx-film{position:relative;aspect-ratio:9/16;background:#111;overflow:hidden}
+.fx-film video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.fx-film .vbtn{right:10px;bottom:10px;width:38px;height:38px}
+
+/* Rooms and prices, and the facts for the night */
+.fx-rows{list-style:none;margin:30px 0 0;padding:0;border-top:1px solid rgba(255,255,255,.18)}
+.fx-rows li{display:flex;justify-content:space-between;align-items:baseline;gap:24px;padding:20px 0;border-bottom:1px solid rgba(255,255,255,.18)}
+.fx-rows b{display:block;font-family:var(--display);font-weight:400;font-size:clamp(21px,2vw,27px);letter-spacing:.05em;text-transform:uppercase;line-height:1.2;color:#fff}
+.fx-rows small{display:block;margin-top:4px;font-size:15px;line-height:1.55;color:rgba(255,255,255,.72)}
+.fx-rows .pr{flex:none;font-family:var(--display);font-size:clamp(24px,2.4vw,32px);color:var(--gold);white-space:nowrap}
+.fx-rows.kv li{display:grid;grid-template-columns:minmax(0,11.5em) minmax(0,1fr);gap:8px 28px}
+.fx-rows.kv b{font-size:clamp(18px,1.6vw,21px)}
+.fx-rows.kv p{margin:0;font-size:15.5px;line-height:1.65;color:rgba(255,255,255,.76)}
+.fx-note{margin:14px 0 0;font-size:13.5px;color:rgba(255,255,255,.62)}
+
+/* ---------- The menu: one photo, one card */
+.fx-menu-head{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,40ch);gap:20px 40px;align-items:end;margin-bottom:clamp(30px,4vw,52px)}
+.fx-menu-head p{margin:0;color:var(--muted)}
+.fx-card{display:grid;grid-template-columns:minmax(0,33%) minmax(0,1fr);background:#fff;box-shadow:0 44px 80px -54px rgba(37,37,47,.5)}
+.fx-card-ph{position:relative;min-height:440px;background:#111}
+.fx-card-ph img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.fx-card-b{padding:clamp(24px,3.8vw,56px)}
+.fx-price{display:flex;justify-content:space-between;align-items:flex-end;gap:14px 24px;flex-wrap:wrap;padding-bottom:20px;border-bottom:2px solid var(--red)}
+.rf .fx-price .label{color:var(--gold);margin:0 0 6px}
+.fx-price b{font-family:var(--display);font-weight:400;font-size:clamp(46px,5.2vw,74px);line-height:.86;color:var(--red);white-space:nowrap}
+.fx-price b small{margin-left:12px;font:700 11px/1 var(--body);letter-spacing:.2em;text-transform:uppercase;color:var(--slate);white-space:nowrap}
+.fx-courses{display:grid;grid-template-columns:1fr 1fr;gap:clamp(26px,3vw,40px) clamp(26px,3.6vw,56px);margin-top:clamp(24px,3vw,38px)}
+.fx-course.wide{grid-column:1/-1}
+.rf .fx-course h3{margin:0 0 14px;font-family:var(--display);font-weight:600;font-size:20px;line-height:1.2;letter-spacing:.08em;text-transform:uppercase;color:var(--red)}
+.fx-course ul{list-style:none;margin:0;padding:0;display:grid;gap:15px;align-content:start}
+.fx-course.wide ul{grid-template-columns:1fr 1fr;gap:15px clamp(26px,3.6vw,56px)}
+.fx-course li b{display:block;font-family:var(--display);font-weight:600;font-size:15px;line-height:1.3;letter-spacing:.06em;text-transform:uppercase;color:var(--slate)}
+.fx-course li p{margin:3px 0 0;font-size:15px;line-height:1.55;color:var(--muted)}
+.fx-course li .al{display:block;margin-top:3px;font-size:12.5px;line-height:1.4;color:#75716d}
+.fx-fine{margin:clamp(24px,3vw,36px) 0 0;padding-top:18px;border-top:1px solid var(--line);font-size:13px;line-height:1.65;color:var(--muted)}
+.fx-card .fx-btns{margin-top:22px}
+
+/* ---------- Closing band with the booking details */
+.fx-close{background:var(--red);color:#fff;padding-block:clamp(58px,7vw,96px)}
+.fx-close .fx-wrap{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:30px clamp(36px,6vw,90px);align-items:center}
+.rf .fx-close .label{color:#ffe1d6;margin:0}
+.rf .fx-close h2{color:#fff;margin:14px 0 0}
+.fx-close p{margin:14px 0 0;color:#fff}
+.fx-close-c{display:grid;gap:6px;justify-items:start}
+.fx-close-c a.t{font-family:var(--display);font-size:clamp(30px,3.4vw,46px);line-height:1.1;letter-spacing:.04em;color:#fff;text-decoration:none}
+.fx-close-c a.m{font-size:19px;font-weight:600;color:#fff;text-decoration:underline;text-underline-offset:4px;overflow-wrap:anywhere}
+.fx-close .fx-btns{margin-top:20px}
+
+/* The existing "where to book" cards sit straight after the menu on the Christmas page */
+.rf .fx-promo .fx-btns{margin-top:28px}
+.fx-promo .fx-tel{margin:22px 0 0;font-size:15.5px;color:rgba(255,255,255,.78)}
+.fx-promo .fx-tel a{color:#fff}
+
+@media (max-width:960px){
+  .fx-hero{display:block;min-height:0}
+  .fx-hero-media{position:absolute;inset:0;min-height:0}
+  .fx-hero-media::before{inset:0;height:auto;background:linear-gradient(180deg,rgba(14,13,17,.66) 0,rgba(14,13,17,.2) 22%,rgba(14,13,17,.62) 44%,rgba(14,13,17,.9) 68%,rgba(14,13,17,.97) 100%)}
+  .fx-xmas .fx-hero-media::before{background:linear-gradient(180deg,rgba(30,9,7,.66) 0,rgba(30,9,7,.3) 14%,rgba(30,9,7,.76) 29%,rgba(30,9,7,.94) 56%,rgba(30,9,7,.98) 100%)}
+  .fx-xmas .fx-hero-media img{transform:none;object-position:60% 20%}
+  .rf .fx-hero .label{font-size:11px;letter-spacing:.2em}
+  .fx-hero-copy{min-height:calc(100svh - 40px);justify-content:flex-end;padding:140px max(22px,env(safe-area-inset-right,0px)) 40px max(22px,env(safe-area-inset-left,0px))}
+  .fx-hero-media .vbtn{top:96px;bottom:auto;right:16px;z-index:3}
+  .fx-hero-sub{font-size:16.5px;margin-top:18px}
+  .fx-facts{grid-template-columns:1fr;gap:0;width:100%;margin-top:22px;padding-top:8px}
+  .fx-facts div{display:grid;grid-template-columns:5.2em 1fr;align-items:baseline;gap:12px;padding:9px 0}
+  .fx-facts dd{margin:0}
+  .fx-btns{margin-top:24px}
+  .fx-split,.fx-split.rev,.fx-split.big{grid-template-columns:1fr;gap:38px}
+  .fx-split.rev>:last-child{order:-1}
+  .fx-frame{margin:13px}
+  .fx-menu-head{grid-template-columns:1fr}
+  .fx-card{grid-template-columns:1fr}
+  .fx-card-ph{min-height:0;aspect-ratio:16/10}
+  .fx-close .fx-wrap{grid-template-columns:1fr}
+}
+@media (max-width:640px){
+  .fx-courses{grid-template-columns:1fr}
+  .fx-course.wide ul{grid-template-columns:1fr}
+  .fx-rows.kv li{grid-template-columns:1fr}
+  .fx-reel figure:nth-child(even){transform:translateY(18px)}
+  .fx-duo>:last-child{border-width:6px}
+}
+
+/* Four restaurants, so four columns (the shared style allows for five) */
+@media (min-width:1001px){.rf main .others{grid-template-columns:repeat(4,1fr)}}
