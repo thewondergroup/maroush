@@ -149,5 +149,12 @@
   .fx-duo>:last-child{border-width:6px}
 }
 
-/* Four restaurants, so four columns (the shared style allows for five) */
-@media (min-width:1001px){.rf main .others{grid-template-columns:repeat(4,1fr)}}
+/* Three restaurants, so three columns (the shared style allows for five) */
+@media (min-width:1001px){.rf main .others{grid-template-columns:repeat(3,1fr)}}
+
+/* Christmas Day closures and Christmas Eve closing times */
+.fx-hours{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin:26px 0 0}
+.fx-hours div{padding:22px 24px;background:#f7f2ea}
+.fx-hours dt{font:600 11px/1.4 var(--body);letter-spacing:.2em;text-transform:uppercase;color:var(--red)}
+.fx-hours dd{margin:8px 0 0;font-size:16px;line-height:1.6;color:var(--slate)}
+@media (max-width:760px){.fx-hours{grid-template-columns:1fr}}
